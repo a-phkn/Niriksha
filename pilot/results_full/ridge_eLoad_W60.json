@@ -1,0 +1,39 @@
+{
+ "model": "ridge",
+ "target": "eLoad",
+ "window": 60,
+ "n_val": 119750,
+ "mae": 17.476626728145934,
+ "mae_scaled": 0.6563567141172054,
+ "seconds": 0.6,
+ "env": {
+  "python": "3.11.17",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "train_stride": 1,
+  "torch": "2.7.1"
+ },
+ "by_regime_mae": {
+  "stopped": 11.717093719511315,
+  "crawl": 15.290501953335882,
+  "moderate": 17.017364384511524,
+  "higher": 23.39506226476415
+ },
+ "by_regime_n": {
+  "stopped": 12181,
+  "crawl": 11391,
+  "moderate": 74645,
+  "higher": 21435
+ },
+ "lambda": 10.0,
+ "lags": [
+  0,
+  1,
+  2,
+  4,
+  8,
+  16,
+  32
+ ],
+ "lambda_chosen_on": "last 20% of each training car (not validation)"
+}

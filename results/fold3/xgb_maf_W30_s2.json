@@ -1,0 +1,39 @@
+{
+ "model": "xgb",
+ "fold": 3,
+ "target": "maf",
+ "window": 30,
+ "seed": 2,
+ "stride": 1,
+ "env": {
+  "python": "3.11.18",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "numpy": "2.4.6"
+ },
+ "xgboost": "3.4.2",
+ "best_iteration": 999,
+ "rounds_max": 1000,
+ "early_stopping_rounds": 20,
+ "learning_rate": 0.1,
+ "max_depth": 6,
+ "train_seconds": 61.7,
+ "train_windows": 374083,
+ "cal": {
+  "mae": 1.503202199935913,
+  "n": 138539,
+  "raw_cov_5_95": 0.5305076548841843,
+  "mae_by_car": {
+   "11": 5.126638889312744,
+   "43": 0.9077618718147278
+  }
+ },
+ "test": {
+  "mae": 3.038663148880005,
+  "n": 418383,
+  "raw_cov_5_95": 0.39081893862800354,
+  "mae_by_car": {
+   "47": 2.0849967002868652,
+   "53": 3.1410470008850098
+  }
+ }
+}

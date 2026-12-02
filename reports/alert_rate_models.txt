@@ -1,0 +1,9 @@
+Alert events per driving hour, TEST cars, pooled ranges, P = 45 s (all three readings together, as in Phase 1)
+  masked CNN      (3 seeds): median 0.107/h, mean 0.822, worst 7.18 (car 11), above 0.1/h: 6/12, above 1/h: 2/12
+     per car: 1:0.19 2:0.00 4:0.00 11:7.18 12:0.14 13:0.00 35:0.18 37:1.35 43:0.07 45:0.01 47:0.06 53:0.68
+  masked GRU      (3 seeds): median 0.049/h, mean 0.808, worst 6.01 (car 11), above 0.1/h: 5/12, above 1/h: 3/12
+     per car: 1:0.22 2:0.00 4:0.00 11:6.01 12:1.49 13:0.00 35:0.06 37:1.30 43:0.04 45:0.00 47:0.00 53:0.58
+  XGBoost         (1 seed): median 0.044/h, mean 1.261, worst 13.07 (car 11), above 0.1/h: 5/12, above 1/h: 1/12
+     per car: 1:0.41 2:0.00 4:0.00 11:13.07 12:0.27 13:0.00 35:0.09 37:0.63 43:0.00 45:0.00 47:0.00 53:0.66
+  linear quantile (3 seeds): median 0.000/h, mean 0.138, worst 1.28 (car 12), above 0.1/h: 3/12, above 1/h: 1/12
+     per car: 1:0.00 2:0.00 4:0.00 11:0.18 12:1.28 13:0.00 35:0.00 37:0.08 43:0.00 45:0.00 47:0.00 53:0.12

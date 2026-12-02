@@ -1,0 +1,61 @@
+NIRIKSHA MESSAGE EXAMPLES (Phase 1, step 3). Evidence values are illustrative, not model output.
+Alert wording reviewed by native speakers (27 Oct 2026); 'What this reading shows', recovered, stale and
+unsupported messages added 27 Oct 2026: Hindi reviewed, Kannada review pending.
+
+[alert] evidence: {"reading": "eLoad", "value": 74.5, "low": 18.0, "high": 41.2, "duration_s": 150}
+  [en] Engine load has stayed above its expected range for 2.5 min. Measured: 74.5 %. Expected range for normal driving: 18-41.2 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how hard the engine is working compared with its maximum.
+       fact-check: PASS
+  [hi] इंजन लोड पिछले 2.5 मिनट से अपनी अपेक्षित सीमा से ऊपर है। मापा गया: 74.5 %। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 18-41.2 %। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: इंजन अपनी अधिकतम क्षमता की तुलना में कितनी मेहनत कर रहा है।
+       fact-check: PASS
+  [kn] ಕಳೆದ 2.5 ನಿಮಿಷಗಳಿಂದ ಎಂಜಿನ್ ಲೋಡ್ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 74.5 %. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 18-41.2 %. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಎಂಜಿನ್ ತನ್ನ ಗರಿಷ್ಠ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಎಷ್ಟು ಶ್ರಮಿಸುತ್ತಿದೆ.
+       fact-check: PASS
+
+[alert] evidence: {"reading": "maf", "value": 1.2, "low": 3.4, "high": 9.8, "duration_s": 45}
+  [en] Airflow has stayed below its expected range for 45 s. Measured: 1.2 g/s. Expected range for normal driving: 3.4-9.8 g/s. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how much air the engine takes in each second.
+       fact-check: PASS
+  [hi] हवा का प्रवाह (एयरफ़्लो) पिछले 45 सेकंड से अपनी अपेक्षित सीमा से नीचे है। मापा गया: 1.2 g/s। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 3.4-9.8 g/s। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: इंजन हर सेकंड कितनी हवा अंदर लेता है।
+       fact-check: PASS
+  [kn] ಕಳೆದ 45 ಸೆಕೆಂಡುಗಳಿಂದ ಗಾಳಿಯ ಹರಿವು (ಏರ್‌ಫ್ಲೋ) ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಕಡಿಮೆಯಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 1.2 g/s. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 3.4-9.8 g/s. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಎಂಜಿನ್ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಗಾಳಿಯನ್ನು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.
+       fact-check: PASS
+
+[alert] evidence: {"reading": "tPos", "value": 63.0, "low": 12.5, "high": 30.0, "duration_s": 300}
+  [en] Throttle position has stayed above its expected range for 5 min. Measured: 63 %. Expected range for normal driving: 12.5-30 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how far the throttle valve is open.
+       fact-check: PASS
+  [hi] थ्रॉटल की स्थिति पिछले 5 मिनट से अपनी अपेक्षित सीमा से ऊपर है। मापा गया: 63 %। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 12.5-30 %। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: थ्रॉटल वाल्व कितना खुला है।
+       fact-check: PASS
+  [kn] ಕಳೆದ 5 ನಿಮಿಷಗಳಿಂದ ಥ್ರಾಟಲ್ ಸ್ಥಾನ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 63 %. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 12.5-30 %. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಥ್ರಾಟಲ್ ಕವಾಟ ಎಷ್ಟು ತೆರೆದಿದೆ.
+       fact-check: PASS
+
+[recovered] evidence: {"reading": "eLoad", "value": 35.6, "low": 18.0, "high": 41.2}
+  [en] Engine load is back within its expected range. Measured: 35.6 %. Expected range: 18-41.2 %.
+       fact-check: PASS
+  [hi] इंजन लोड फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: 35.6 %। अपेक्षित सीमा: 18-41.2 %।
+       fact-check: PASS
+  [kn] ಎಂಜಿನ್ ಲೋಡ್ ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: 35.6 %. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 18-41.2 %.
+       fact-check: PASS
+
+[stale] evidence: {"duration_s": 95}
+  [en] The engine readings have not changed for 95 s. The adapter or logger may have stopped updating. Alerts are paused until the readings change again.
+       fact-check: PASS
+  [hi] इंजन रीडिंग पिछले 95 सेकंड से नहीं बदली हैं। हो सकता है एडैप्टर या लॉगर ने अपडेट करना बंद कर दिया हो। रीडिंग फिर से बदलने तक अलर्ट रोके गए हैं।
+       fact-check: PASS
+  [kn] ಕಳೆದ 95 ಸೆಕೆಂಡುಗಳಿಂದ ಎಂಜಿನ್ ರೀಡಿಂಗ್‌ಗಳು ಬದಲಾಗಿಲ್ಲ. ಅಡಾಪ್ಟರ್ ಅಥವಾ ಲಾಗರ್ ನವೀಕರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿರಬಹುದು. ರೀಡಿಂಗ್‌ಗಳು ಮತ್ತೆ ಬದಲಾಗುವವರೆಗೆ ಎಚ್ಚರಿಕೆಗಳನ್ನು ತಡೆಹಿಡಿಯಲಾಗಿದೆ.
+       fact-check: PASS
+
+[unsupported] evidence: {"reading": "tPos"}
+  [en] This car does not report throttle position, so it is not monitored.
+       fact-check: PASS
+  [hi] यह गाड़ी थ्रॉटल की स्थिति की जानकारी नहीं देती, इसलिए इसकी निगरानी नहीं की जा रही है।
+       fact-check: PASS
+  [kn] ಈ ವಾಹನ ಥ್ರಾಟಲ್ ಸ್ಥಾನ ಮಾಹಿತಿಯನ್ನು ನೀಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಲಾಗುತ್ತಿಲ್ಲ.
+       fact-check: PASS
+
+Deliberately broken alert (should FAIL):
+  Engine load has stayed below its expected range for 2.5 min. Measured: 47.5 %. Expected range for normal driving: 18-41.2 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how hard the engine is working compared with its maximum.
+  fact-check: ["numbers not in evidence: ['47.5']", "evidence numbers missing: ['74.5']", "direction does not match evidence (expected 'above')"]
+Deliberately broken stale message (should FAIL):
+  The engine readings have not changed for 59 s. The adapter or logger may have stopped updating. Alerts are paused until the readings change again.
+  fact-check: ["numbers not in evidence: ['59']", "evidence numbers missing: ['95']"]
+Correctly refused: in-range value -> no alert message (no alert: value is inside the expected range).
+Correctly refused: out-of-range value -> no recovered message (not recovered: value is outside the expected range).
+Correctly refused: 5 s unchanged -> no stale message (not stale: unchanged for less than 10 s).

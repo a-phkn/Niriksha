@@ -1,0 +1,29 @@
+{
+ "model": "ridge",
+ "target": "tPos",
+ "window": 10,
+ "n_val": 107862,
+ "mae": 5.982998430477974,
+ "mae_scaled": 0.3773089854735182,
+ "seconds": 0.4,
+ "by_regime_mae": {
+  "stopped": 3.0809469482746263,
+  "crawl": 5.012883151968992,
+  "moderate": 6.229779955023211,
+  "higher": 8.342983465102963
+ },
+ "by_regime_n": {
+  "stopped": 13898,
+  "crawl": 10022,
+  "moderate": 70095,
+  "higher": 13733
+ },
+ "lambda": 100.0,
+ "lags": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ]
+}

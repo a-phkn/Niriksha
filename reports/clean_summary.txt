@@ -1,0 +1,38 @@
+NIRIKSHA CLEAN DATASET SUMMARY (rules v2: audit R1 + logger codes blanked, stretches >= 120 s)
+
+ car   hours  audit_R1  segments  airflow_h       throttle  test_fold
+   1    14.0      14.0       176        0.0       reported          0
+   2    17.6      17.6       231        0.0   not reported          2
+   4     6.8       6.8       131        6.8       reported          2
+  11     6.7       6.7        96        6.7     unreliable          0
+  12    33.7      33.7       399       33.7       reported          1
+  13    25.1      25.1       408       25.1   not reported          2
+  35    13.0      13.0       144        0.0       reported          1
+  37    14.5      14.5       183        0.0       reported          3
+  43    38.0      38.0       557       38.0       reported          0
+  45    81.9      81.9      1269       81.9   not reported          1
+  47    13.1      13.1       174       13.1   not reported          3
+  53   119.5     119.5      1730      119.3  kept, flagged          3
+
+Total: 383.9 h from 12 cars (324.6 h with airflow)
+Hours equal audit R1: logger codes (speed 232, maf 593.99) are blanked as missing values, rows kept.
+Throttle reported (usable): cars 1, 4, 12, 35, 37, 43, 53
+
+Fold 0: test [1, 11, 43]  calibration [12, 35, 45]  train [2, 4, 13, 37, 47, 53]
+Fold 1: test [12, 35, 45]  calibration [2, 4, 13]  train [1, 11, 37, 43, 47, 53]
+Fold 2: test [2, 4, 13]  calibration [37, 47, 53]  train [1, 11, 12, 35, 43, 45]
+Fold 3: test [37, 47, 53]  calibration [1, 11, 43]  train [2, 4, 12, 13, 35, 45]
+
+SHA-256 of outputs
+car_1.csv  e3d9b76ce0869fa6039ea05c3e34533adb79431638bc3bb284bfdef8d423ddbe
+car_2.csv  aadcc2314c74574a2e9564978ec8185dc7df5e8b7a510fe4182de52558b9c702
+car_4.csv  2b5f61e75d4b2b8e7228383e59a50e541737f554985864fa1a43bd5eb8cf97f1
+car_11.csv  8c597db07c1db62e69d95913e977bac7ae0e185b9a7f3838ead6004005542a97
+car_12.csv  cfe1a2161adb710c992c453ba9f0e986e2ac7192fe6d4f92b67977844f0500b3
+car_13.csv  965199a405e5481b4af0c04e49af24eb804de3b13003f09e2bb462677b422afb
+car_35.csv  85b93d87f787bf6fe9c7f81a5eb507f19c87b108eb9088fe6af488d1b257274f
+car_37.csv  4048c3f16ce3e568f5881495283c4a968e2f5d1d5a81796105ab6553037fc369
+car_43.csv  dafc75469d93c51059038ca232c98b199119c011e87fc74c14429e44e8080226
+car_45.csv  32abd4e0aad976ad5aa6d81c739b1217e1ce2ccc34f705178d02720f0af1d560
+car_47.csv  16043f24a08c9fcc0a12c0d12359cc226f8b82b0669d07f40b75c8fe3db93a99
+car_53.csv  7e74c9849a04151a2aea08281dca75a1d599254485777fb8137c6479f4f8800a

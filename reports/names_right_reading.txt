@@ -1,0 +1,84 @@
+PLANNED ITEM: does the alert name the right reading? Masked CNN, test cars, official fault set, pooled ranges, 45 s rule
+Check 1: largest gap between re-predicted and saved clean predictions: 0.00000 (real units)
+Fault windows whose 30 s input history reaches another fault's rows: 0; fault placements where another reading was not checked (missing on those rows): 254
+Check 2: CNN share caught on the damaged reading vs reports/phase2_faults_original_plan.txt (noise excluded)
+  Engine load bias +1 SD     here   6.6%  official   6.6%
+  Engine load bias -1 SD     here   5.5%  official   5.5%
+  Engine load drift +2 SD    here   9.8%  official   9.8%
+  Engine load drift -2 SD    here   6.0%  official   6.0%
+  Engine load stuck          here   7.6%  official   7.6%
+  Engine load spike +2 SD    here   0.0%  official   0.0%
+  Engine load spike -2 SD    here   0.0%  official   0.0%
+  Engine load bias +0.5 SD   here   1.8%  official   1.8%
+  Engine load bias -0.5 SD   here   0.8%  official   0.8%
+  Engine load drift +0.5 SD  here   0.6%  official   0.6%
+  Engine load drift -0.5 SD  here   0.1%  official   0.1%
+  Throttle    bias +1 SD     here  55.9%  official  55.9%
+  Throttle    bias -1 SD     here  63.1%  official  63.1%
+  Throttle    drift +2 SD    here  56.9%  official  56.9%
+  Throttle    drift -2 SD    here  64.7%  official  64.7%
+  Throttle    stuck          here  11.5%  official  11.5%
+  Throttle    spike +2 SD    here   0.0%  official   0.0%
+  Throttle    spike -2 SD    here   0.0%  official   0.0%
+  Throttle    bias +0.5 SD   here  21.5%  official  21.5%
+  Throttle    bias -0.5 SD   here  35.7%  official  35.7%
+  Throttle    drift +0.5 SD  here   4.8%  official   4.8%
+  Throttle    drift -0.5 SD  here  14.9%  official  14.9%
+  Airflow     bias +1 SD     here  26.1%  official  26.1%
+  Airflow     bias -1 SD     here  32.4%  official  32.4%
+  Airflow     drift +2 SD    here  39.1%  official  39.1%
+  Airflow     drift -2 SD    here  38.3%  official  38.3%
+  Airflow     stuck          here   9.2%  official   9.2%
+  Airflow     spike +2 SD    here   0.0%  official   0.0%
+  Airflow     spike -2 SD    here   0.0%  official   0.0%
+  Airflow     bias +0.5 SD   here   3.1%  official   3.1%
+  Airflow     bias -0.5 SD   here  10.3%  official  10.3%
+  Airflow     drift +0.5 SD  here   0.8%  official   0.8%
+  Airflow     drift -0.5 SD  here   2.0%  official   2.0%
+
+Outcome per fault (counts averaged over 3 seeds; dropped faults excluded)
+===== Engine load (damage can move: Throttle)
+  bias +1 SD     right only:   13.7  right + other:    2.0  wrong only:    0.0  no alert:  222.7
+  bias -1 SD     right only:   13.0  right + other:    0.0  wrong only:    0.0  no alert:  225.3
+  drift +2 SD    right only:   21.0  right + other:    2.3  wrong only:    0.3  no alert:  214.7
+  drift -2 SD    right only:   14.3  right + other:    0.0  wrong only:    0.3  no alert:  223.7
+  noise +2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  238.3
+  stuck          right only:   16.7  right + other:    1.3  wrong only:    0.7  no alert:  219.7
+  spike +2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  238.3
+  spike -2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  238.3
+  bias +0.5 SD   right only:    3.7  right + other:    0.7  wrong only:    0.3  no alert:  233.7
+  bias -0.5 SD   right only:    2.0  right + other:    0.0  wrong only:    0.0  no alert:  236.3
+  drift +0.5 SD  right only:    1.3  right + other:    0.0  wrong only:    0.0  no alert:  237.0
+  drift -0.5 SD  right only:    0.3  right + other:    0.0  wrong only:    0.0  no alert:  238.0
+  all 12 types   right only:   86.0  right + other:    6.3  wrong only:    1.7  no alert: 2766.0
+  of faults that raised any alert: right reading named 98.2% (alone 91.5%), wrong reading only 1.8%
+===== Throttle (damage can move: Engine load, Airflow)
+  bias +1 SD     right only:   73.3  right + other:    4.7  wrong only:    0.0  no alert:   61.7
+  bias -1 SD     right only:   65.7  right + other:   22.3  wrong only:    0.7  no alert:   51.0
+  drift +2 SD    right only:   73.7  right + other:    5.7  wrong only:    0.0  no alert:   60.3
+  drift -2 SD    right only:   67.3  right + other:   23.0  wrong only:    0.0  no alert:   49.3
+  noise +2 SD    right only:   12.7  right + other:    0.0  wrong only:    0.0  no alert:  127.0
+  stuck          right only:   12.3  right + other:    3.7  wrong only:    2.0  no alert:  121.7
+  spike +2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  139.7
+  spike -2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  139.7
+  bias +0.5 SD   right only:   29.3  right + other:    0.7  wrong only:    1.0  no alert:  108.7
+  bias -0.5 SD   right only:   43.0  right + other:    6.7  wrong only:    0.0  no alert:   90.0
+  drift +0.5 SD  right only:    6.7  right + other:    0.0  wrong only:    0.3  no alert:  132.7
+  drift -0.5 SD  right only:   20.0  right + other:    0.7  wrong only:    0.0  no alert:  119.0
+  all 12 types   right only:  404.0  right + other:   67.3  wrong only:    4.0  no alert: 1200.7
+  of faults that raised any alert: right reading named 99.2% (alone 85.0%), wrong reading only 0.8%
+===== Airflow (damage can move: Throttle)
+  bias +1 SD     right only:   39.7  right + other:    1.7  wrong only:    0.0  no alert:  112.0
+  bias -1 SD     right only:   45.7  right + other:    2.0  wrong only:    0.7  no alert:  105.0
+  drift +2 SD    right only:   59.0  right + other:    3.0  wrong only:    0.0  no alert:   91.3
+  drift -2 SD    right only:   52.3  right + other:    4.0  wrong only:    0.3  no alert:   96.7
+  noise +2 SD    right only:    0.3  right + other:    0.0  wrong only:    0.0  no alert:  153.0
+  stuck          right only:   12.0  right + other:    1.0  wrong only:    0.0  no alert:  140.3
+  spike +2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  153.3
+  spike -2 SD    right only:    0.0  right + other:    0.0  wrong only:    0.0  no alert:  153.3
+  bias +0.5 SD   right only:    4.0  right + other:    1.0  wrong only:    0.0  no alert:  148.3
+  bias -0.5 SD   right only:   13.7  right + other:    0.0  wrong only:    0.3  no alert:  139.3
+  drift +0.5 SD  right only:    0.0  right + other:    1.3  wrong only:    0.7  no alert:  151.3
+  drift -0.5 SD  right only:    2.3  right + other:    0.0  wrong only:    0.0  no alert:  151.0
+  all 12 types   right only:  229.0  right + other:   14.0  wrong only:    2.0  no alert: 1595.0
+  of faults that raised any alert: right reading named 99.2% (alone 93.5%), wrong reading only 0.8%

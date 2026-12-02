@@ -1,0 +1,32 @@
+POST-HOC, NOT PRE-REGISTERED (deviation from the Phase 2 plan): masked CNN vs XGBoost
+
+Check: these F means must match the 'all faults' F column of reports/phase2_fault_metrics.txt
+  Engine load masked CNN: 0.046  masked GRU: 0.045  XGBoost: 0.030  linear quantile: 0.029
+  Throttle    masked CNN: 0.257  masked GRU: 0.255  XGBoost: 0.270  linear quantile: 0.204
+  Airflow     masked CNN: 0.132  masked GRU: 0.136  XGBoost: 0.142  linear quantile: 0.111
+
+(a) F averaged over the 12 fault types, per car; difference = CNN - XGBoost; Wilcoxon signed-rank, Holm over 3
+  Engine load 12 cars  F 0.046 vs 0.030; mean difference +0.0154 (bootstrap 95% +0.0022 to +0.0317, descriptive)
+              CNN higher on 8, lower on 1; p = 0.0391, Holm p = 0.1172
+              per car: 1:-0.024 2:+0.001 4:+0.000 11:+0.086 12:+0.016 13:+0.000 35:+0.025 37:+0.027 43:+0.023 45:+0.000 47:+0.027 53:+0.003
+  Throttle     7 cars  F 0.257 vs 0.270; mean difference -0.0126 (bootstrap 95% -0.0315 to +0.0091, descriptive)
+              CNN higher on 2, lower on 4; p = 0.4375, Holm p = 0.8750
+              per car: 1:+0.040 4:+0.000 12:-0.035 35:+0.007 37:-0.045 43:-0.033 53:-0.022
+  Airflow      8 cars  F 0.132 vs 0.142; mean difference -0.0096 (bootstrap 95% -0.0402 to +0.0139, descriptive)
+              CNN higher on 4, lower on 4; p = 1.0000, Holm p = 1.0000
+              per car: 4:+0.004 11:+0.017 12:+0.029 13:-0.016 43:-0.104 45:-0.001 47:+0.022 53:-0.028
+
+(b) Share of faults caught when both models raise the same false alarms per hour (45 s rule on score z)
+    mean over cars (each car: mean over its faults, seeds averaged); thresholds set on undamaged test data
+  Engine load (334 test hours). Real 45 s rule false alarms/h: CNN 0.189, XGBoost 0.194
+    CNN's rule rate 0.189/h : CNN   2.9%  XGBoost   1.9%  CNN higher on 6/12, lower on 3  [achieved FA/h CNN / XGB 0.188 / 0.188; faults dropped 16 / 12]
+    0.1/h                   : CNN   2.0%  XGBoost   1.4%  CNN higher on 5/12, lower on 4  [achieved FA/h CNN / XGB 0.099 / 0.099; faults dropped 4 / 12]
+    1.0/h                   : CNN  13.4%  XGBoost  10.8%  CNN higher on 12/12, lower on 0  [achieved FA/h CNN / XGB 0.999 / 0.999; faults dropped 72 / 60]
+  Throttle (210 test hours). Real 45 s rule false alarms/h: CNN 0.056, XGBoost 0.019
+    CNN's rule rate 0.056/h : CNN  29.6%  XGBoost  28.8%  CNN higher on 4/7, lower on 2  [achieved FA/h CNN / XGB 0.052 / 0.052; faults dropped 0 / 0]
+    0.1/h                   : CNN  32.5%  XGBoost  32.3%  CNN higher on 3/7, lower on 4  [achieved FA/h CNN / XGB 0.095 / 0.095; faults dropped 4 / 0]
+    1.0/h                   : CNN  49.5%  XGBoost  43.5%  CNN higher on 6/7, lower on 1  [achieved FA/h CNN / XGB 0.996 / 0.996; faults dropped 96 / 36]
+  Airflow (283 test hours). Real 45 s rule false alarms/h: CNN 0.229, XGBoost 0.329
+    CNN's rule rate 0.229/h : CNN  13.3%  XGBoost   9.6%  CNN higher on 7/8, lower on 1  [achieved FA/h CNN / XGB 0.226 / 0.226; faults dropped 40 / 72]
+    0.1/h                   : CNN   8.5%  XGBoost   4.1%  CNN higher on 6/8, lower on 1  [achieved FA/h CNN / XGB 0.099 / 0.099; faults dropped 24 / 36]
+    1.0/h                   : CNN  32.5%  XGBoost  34.0%  CNN higher on 5/8, lower on 3  [achieved FA/h CNN / XGB 0.997 / 0.997; faults dropped 116 / 168]

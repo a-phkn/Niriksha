@@ -1,0 +1,29 @@
+{
+ "model": "ridge",
+ "target": "eLoad",
+ "window": 10,
+ "n_val": 148450,
+ "mae": 17.399559875301136,
+ "mae_scaled": 0.6534623714567249,
+ "seconds": 0.4,
+ "by_regime_mae": {
+  "stopped": 12.078188991514557,
+  "crawl": 15.16363393334749,
+  "moderate": 16.98408816745093,
+  "higher": 23.408304417918096
+ },
+ "by_regime_n": {
+  "stopped": 16329,
+  "crawl": 15147,
+  "moderate": 90953,
+  "higher": 25907
+ },
+ "lambda": 0.1,
+ "lags": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ]
+}

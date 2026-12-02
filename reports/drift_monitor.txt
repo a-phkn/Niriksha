@@ -1,0 +1,99 @@
+POST-HOC: long-window drift check (masked CNN, 3 seeds, test cars; threshold set on calibration cars)
+block 180 s, baseline 10 blocks (30 min), budget 0.1 alarms per hour for the median calibration car
+
+===== Engine load
+  window  1 blocks (  3 min): threshold 1.054; alarms/h on unmodified test driving median 0.158, mean 0.748
+      NO FAULT (chance alarm): alarm within 4 h on  33.3% of test cars, median  1.95 h to first alarm
+      reads 5% too low       : alarm within 4 h on  47.2% of test cars, median  1.30 h to first alarm
+      reads 10% too low      : alarm within 4 h on  47.2% of test cars, median  0.50 h to first alarm
+      reads 5% too high      : alarm within 4 h on  30.6% of test cars, median  1.40 h to first alarm
+      reads 10% too high     : alarm within 4 h on  47.2% of test cars, median  1.20 h to first alarm
+  window  3 blocks (  9 min): threshold 0.621; alarms/h on unmodified test driving median 0.216, mean 0.566
+      NO FAULT (chance alarm): alarm within 4 h on  41.7% of test cars, median  1.50 h to first alarm
+      reads 5% too low       : alarm within 4 h on  44.4% of test cars, median  1.05 h to first alarm
+      reads 10% too low      : alarm within 4 h on  61.1% of test cars, median  0.60 h to first alarm
+      reads 5% too high      : alarm within 4 h on  47.2% of test cars, median  1.50 h to first alarm
+      reads 10% too high     : alarm within 4 h on  63.9% of test cars, median  1.05 h to first alarm
+  window 10 blocks ( 30 min): threshold 0.364; alarms/h on unmodified test driving median 0.189, mean 0.331
+      NO FAULT (chance alarm): alarm within 4 h on  50.0% of test cars, median  2.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  52.8% of test cars, median  1.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on  72.2% of test cars, median  0.50 h to first alarm
+      reads 5% too high      : alarm within 4 h on  47.2% of test cars, median  1.50 h to first alarm
+      reads 10% too high     : alarm within 4 h on  63.9% of test cars, median  1.50 h to first alarm
+  window 20 blocks ( 60 min): threshold 0.258; alarms/h on unmodified test driving median 0.187, mean 0.265
+      NO FAULT (chance alarm): alarm within 4 h on  47.2% of test cars, median  3.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  61.1% of test cars, median  1.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on  72.2% of test cars, median  1.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  50.0% of test cars, median  3.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on  75.0% of test cars, median  1.00 h to first alarm
+  window 40 blocks (120 min): threshold 0.146; alarms/h on unmodified test driving median 0.210, mean 0.225
+      NO FAULT (chance alarm): alarm within 4 h on  52.8% of test cars, median  2.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  80.6% of test cars, median  2.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on  91.7% of test cars, median  2.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  58.3% of test cars, median  2.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on  91.7% of test cars, median  2.00 h to first alarm
+
+===== Throttle
+  window  1 blocks (  3 min): threshold 1.021; alarms/h on unmodified test driving median 0.401, mean 0.900
+      NO FAULT (chance alarm): alarm within 4 h on  52.4% of test cars, median  1.70 h to first alarm
+      reads 5% too low       : alarm within 4 h on  71.4% of test cars, median  0.70 h to first alarm
+      reads 10% too low      : alarm within 4 h on  85.7% of test cars, median  0.25 h to first alarm
+      reads 5% too high      : alarm within 4 h on  85.7% of test cars, median  1.05 h to first alarm
+      reads 10% too high     : alarm within 4 h on  85.7% of test cars, median  0.05 h to first alarm
+  window  3 blocks (  9 min): threshold 0.814; alarms/h on unmodified test driving median 0.202, mean 0.322
+      NO FAULT (chance alarm): alarm within 4 h on  47.6% of test cars, median  2.70 h to first alarm
+      reads 5% too low       : alarm within 4 h on  61.9% of test cars, median  0.75 h to first alarm
+      reads 10% too low      : alarm within 4 h on  85.7% of test cars, median  0.22 h to first alarm
+      reads 5% too high      : alarm within 4 h on  76.2% of test cars, median  0.60 h to first alarm
+      reads 10% too high     : alarm within 4 h on  85.7% of test cars, median  0.15 h to first alarm
+  window 10 blocks ( 30 min): threshold 0.463; alarms/h on unmodified test driving median 0.203, mean 0.187
+      NO FAULT (chance alarm): alarm within 4 h on  38.1% of test cars, median  3.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  66.7% of test cars, median  0.75 h to first alarm
+      reads 10% too low      : alarm within 4 h on  71.4% of test cars, median  0.50 h to first alarm
+      reads 5% too high      : alarm within 4 h on  76.2% of test cars, median  0.50 h to first alarm
+      reads 10% too high     : alarm within 4 h on  85.7% of test cars, median  0.50 h to first alarm
+  window 20 blocks ( 60 min): threshold 0.291; alarms/h on unmodified test driving median 0.202, mean 0.213
+      NO FAULT (chance alarm): alarm within 4 h on  33.3% of test cars, median  3.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  71.4% of test cars, median  1.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on  71.4% of test cars, median  1.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  81.0% of test cars, median  1.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on  85.7% of test cars, median  1.00 h to first alarm
+  window 40 blocks (120 min): threshold 0.178; alarms/h on unmodified test driving median 0.135, mean 0.194
+      NO FAULT (chance alarm): alarm within 4 h on  42.9% of test cars, median  2.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  71.4% of test cars, median  2.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on  71.4% of test cars, median  2.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  81.0% of test cars, median  2.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on 100.0% of test cars, median  2.00 h to first alarm
+
+===== Airflow
+  window  1 blocks (  3 min): threshold 1.046; alarms/h on unmodified test driving median 0.513, mean 1.420
+      NO FAULT (chance alarm): alarm within 4 h on  58.3% of test cars, median  0.55 h to first alarm
+      reads 5% too low       : alarm within 4 h on  58.3% of test cars, median  1.20 h to first alarm
+      reads 10% too low      : alarm within 4 h on  62.5% of test cars, median  0.50 h to first alarm
+      reads 5% too high      : alarm within 4 h on  58.3% of test cars, median  0.57 h to first alarm
+      reads 10% too high     : alarm within 4 h on  66.7% of test cars, median  0.50 h to first alarm
+  window  3 blocks (  9 min): threshold 0.731; alarms/h on unmodified test driving median 0.134, mean 0.555
+      NO FAULT (chance alarm): alarm within 4 h on  54.2% of test cars, median  2.40 h to first alarm
+      reads 5% too low       : alarm within 4 h on  50.0% of test cars, median  1.80 h to first alarm
+      reads 10% too low      : alarm within 4 h on  70.8% of test cars, median  0.60 h to first alarm
+      reads 5% too high      : alarm within 4 h on  62.5% of test cars, median  0.60 h to first alarm
+      reads 10% too high     : alarm within 4 h on  70.8% of test cars, median  0.90 h to first alarm
+  window 10 blocks ( 30 min): threshold 0.363; alarms/h on unmodified test driving median 0.149, mean 0.241
+      NO FAULT (chance alarm): alarm within 4 h on  45.8% of test cars, median  2.50 h to first alarm
+      reads 5% too low       : alarm within 4 h on  62.5% of test cars, median  2.50 h to first alarm
+      reads 10% too low      : alarm within 4 h on 100.0% of test cars, median  0.50 h to first alarm
+      reads 5% too high      : alarm within 4 h on  62.5% of test cars, median  1.50 h to first alarm
+      reads 10% too high     : alarm within 4 h on  75.0% of test cars, median  0.50 h to first alarm
+  window 20 blocks ( 60 min): threshold 0.250; alarms/h on unmodified test driving median 0.139, mean 0.188
+      NO FAULT (chance alarm): alarm within 4 h on  54.2% of test cars, median  3.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  79.2% of test cars, median  3.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on 100.0% of test cars, median  1.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  70.8% of test cars, median  1.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on  75.0% of test cars, median  1.00 h to first alarm
+  window 40 blocks (120 min): threshold 0.167; alarms/h on unmodified test driving median 0.129, mean 0.125
+      NO FAULT (chance alarm): alarm within 4 h on  62.5% of test cars, median  4.00 h to first alarm
+      reads 5% too low       : alarm within 4 h on  87.5% of test cars, median  2.00 h to first alarm
+      reads 10% too low      : alarm within 4 h on 100.0% of test cars, median  2.00 h to first alarm
+      reads 5% too high      : alarm within 4 h on  70.8% of test cars, median  2.00 h to first alarm
+      reads 10% too high     : alarm within 4 h on  83.3% of test cars, median  2.00 h to first alarm
+

@@ -1,0 +1,142 @@
+=== 20:11:41 start mcnn_eLoad_W30_s0 [niriksha]
+{"model": "mcnn", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 13.836, "cal_mae": 13.499, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noThr", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 16.135, "cal_mae": 14.296, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.8, "cal_mae": 2.29, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noMaf", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.954, "cal_mae": 3.379, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.114, "cal_mae": 2.762, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noThr", "target": "maf", "window": 30, "seed": 0, "test_mae": 2.838, "cal_mae": 4.496, "epochs_run": 43, "best_epoch": 40}
+=== 20:22:41 start mgru_eLoad_W30_s0 [niriksha]
+{"model": "mgru", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 13.89, "cal_mae": 14.329, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noThr", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 15.798, "cal_mae": 13.771, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.883, "cal_mae": 2.379, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noMaf", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.875, "cal_mae": 2.986, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.112, "cal_mae": 2.798, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noThr", "target": "maf", "window": 30, "seed": 0, "test_mae": 2.823, "cal_mae": 4.405, "epochs_run": 49, "best_epoch": 46}
+=== 20:37:02 start xgb_eLoad_W30_s0 [niriksha-xgb]
+{"model": "xgb", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 14.091, "cal_mae": 16.067}
+=== 20:38:28 start linq_eLoad_W30_s0 [niriksha]
+{"model": "ridge", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 15.735, "cal_mae": 19.109}
+{"model": "linq", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 14.037, "cal_mae": 19.435, "epochs_run": 10, "best_epoch": 7}
+=== 20:38:40 start xgb_tPos_W30_s0 [niriksha-xgb]
+{"model": "xgb", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.845, "cal_mae": 2.136}
+=== 20:39:44 start linq_tPos_W30_s0 [niriksha]
+{"model": "ridge", "target": "tPos", "window": 30, "seed": 0, "test_mae": 2.286, "cal_mae": 3.146}
+{"model": "linq", "target": "tPos", "window": 30, "seed": 0, "test_mae": 2.019, "cal_mae": 2.763, "epochs_run": 15, "best_epoch": 12}
+=== 20:39:54 start xgb_maf_W30_s0 [niriksha-xgb]
+{"model": "xgb", "target": "maf", "window": 30, "seed": 0, "test_mae": 2.65, "cal_mae": 2.722}
+=== 20:41:10 start linq_maf_W30_s0 [niriksha]
+{"model": "ridge", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.083, "cal_mae": 3.609}
+{"model": "linq", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.037, "cal_mae": 3.319, "epochs_run": 12, "best_epoch": 9}
+=== 20:41:21 start mcnn_eLoad_W1_s0 [niriksha]
+{"model": "mcnn", "target": "eLoad", "window": 1, "seed": 0, "test_mae": 15.285, "cal_mae": 19.238, "epochs_run": 19, "best_epoch": 16}
+{"model": "mcnn-noThr", "target": "eLoad", "window": 1, "seed": 0, "test_mae": 20.422, "cal_mae": 18.448, "epochs_run": 19, "best_epoch": 16}
+{"model": "mcnn", "target": "tPos", "window": 1, "seed": 0, "test_mae": 2.047, "cal_mae": 2.465, "epochs_run": 19, "best_epoch": 16}
+{"model": "mcnn-noMaf", "target": "tPos", "window": 1, "seed": 0, "test_mae": 2.078, "cal_mae": 3.297, "epochs_run": 19, "best_epoch": 16}
+{"model": "mcnn", "target": "maf", "window": 1, "seed": 0, "test_mae": 3.263, "cal_mae": 3.276, "epochs_run": 19, "best_epoch": 16}
+{"model": "mcnn-noThr", "target": "maf", "window": 1, "seed": 0, "test_mae": 3.117, "cal_mae": 4.461, "epochs_run": 19, "best_epoch": 16}
+skip (done): cnn_eLoad_W30_s0
+skip (done): cnn_tPos_W30_s0
+skip (done): cnn_maf_W30_s0
+=== 20:45:41 fold 0 seeds 0 finished. Results in results/fold0/
+=== 20:59:01 start mcnn_eLoad_W30_s0 [niriksha]
+{"model": "mcnn", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 13.836, "cal_mae": 13.499, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noThr", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 16.135, "cal_mae": 14.296, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.8, "cal_mae": 2.29, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noMaf", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.954, "cal_mae": 3.379, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.114, "cal_mae": 2.762, "epochs_run": 43, "best_epoch": 40}
+{"model": "mcnn-noThr", "target": "maf", "window": 30, "seed": 0, "test_mae": 2.838, "cal_mae": 4.496, "epochs_run": 43, "best_epoch": 40}
+=== 21:10:36 start mgru_eLoad_W30_s0 [niriksha]
+{"model": "mgru", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 13.89, "cal_mae": 14.329, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noThr", "target": "eLoad", "window": 30, "seed": 0, "test_mae": 15.798, "cal_mae": 13.771, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.883, "cal_mae": 2.379, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noMaf", "target": "tPos", "window": 30, "seed": 0, "test_mae": 1.875, "cal_mae": 2.986, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru", "target": "maf", "window": 30, "seed": 0, "test_mae": 3.112, "cal_mae": 2.798, "epochs_run": 49, "best_epoch": 46}
+{"model": "mgru-noThr", "target": "maf", "window": 30, "seed": 0, "test_mae": 2.823, "cal_mae": 4.405, "epochs_run": 49, "best_epoch": 46}
+skip (done): xgb_eLoad_W30_s0
+skip (done): linq_eLoad_W30_s0
+skip (done): xgb_tPos_W30_s0
+skip (done): linq_tPos_W30_s0
+skip (done): xgb_maf_W30_s0
+skip (done): linq_maf_W30_s0
+skip (done): mcnn_eLoad_W1_s0
+skip (done): cnn_eLoad_W30_s0
+skip (done): cnn_tPos_W30_s0
+skip (done): cnn_maf_W30_s0
+=== 21:21:13 start mcnn_eLoad_W30_s1 [niriksha]
+{"model": "mcnn", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 13.701, "cal_mae": 14.224, "epochs_run": 21, "best_epoch": 18}
+{"model": "mcnn-noThr", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 15.478, "cal_mae": 14.775, "epochs_run": 21, "best_epoch": 18}
+{"model": "mcnn", "target": "tPos", "window": 30, "seed": 1, "test_mae": 1.866, "cal_mae": 2.385, "epochs_run": 21, "best_epoch": 18}
+{"model": "mcnn-noMaf", "target": "tPos", "window": 30, "seed": 1, "test_mae": 1.911, "cal_mae": 3.04, "epochs_run": 21, "best_epoch": 18}
+{"model": "mcnn", "target": "maf", "window": 30, "seed": 1, "test_mae": 3.188, "cal_mae": 2.805, "epochs_run": 21, "best_epoch": 18}
+{"model": "mcnn-noThr", "target": "maf", "window": 30, "seed": 1, "test_mae": 2.741, "cal_mae": 4.07, "epochs_run": 21, "best_epoch": 18}
+=== 21:26:28 start mgru_eLoad_W30_s1 [niriksha]
+{"model": "mgru", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 14.172, "cal_mae": 14.456, "epochs_run": 46, "best_epoch": 43}
+{"model": "mgru-noThr", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 15.587, "cal_mae": 13.788, "epochs_run": 46, "best_epoch": 43}
+{"model": "mgru", "target": "tPos", "window": 30, "seed": 1, "test_mae": 1.843, "cal_mae": 2.263, "epochs_run": 46, "best_epoch": 43}
+{"model": "mgru-noMaf", "target": "tPos", "window": 30, "seed": 1, "test_mae": 1.92, "cal_mae": 2.928, "epochs_run": 46, "best_epoch": 43}
+{"model": "mgru", "target": "maf", "window": 30, "seed": 1, "test_mae": 3.218, "cal_mae": 2.813, "epochs_run": 46, "best_epoch": 43}
+{"model": "mgru-noThr", "target": "maf", "window": 30, "seed": 1, "test_mae": 2.877, "cal_mae": 4.332, "epochs_run": 46, "best_epoch": 43}
+=== 21:36:00 start xgb_eLoad_W30_s1 [niriksha-xgb]
+{"model": "xgb", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 14.091, "cal_mae": 16.067}
+=== 21:37:41 start linq_eLoad_W30_s1 [niriksha]
+{"model": "ridge", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 15.735, "cal_mae": 19.109}
+{"model": "linq", "target": "eLoad", "window": 30, "seed": 1, "test_mae": 14.069, "cal_mae": 19.319, "epochs_run": 14, "best_epoch": 11}
+=== 21:37:56 start xgb_tPos_W30_s1 [niriksha-xgb]
+{"model": "xgb", "target": "tPos", "window": 30, "seed": 1, "test_mae": 1.845, "cal_mae": 2.136}
+=== 21:39:11 start linq_tPos_W30_s1 [niriksha]
+{"model": "ridge", "target": "tPos", "window": 30, "seed": 1, "test_mae": 2.286, "cal_mae": 3.146}
+{"model": "linq", "target": "tPos", "window": 30, "seed": 1, "test_mae": 2.018, "cal_mae": 2.803, "epochs_run": 16, "best_epoch": 13}
+=== 21:39:22 start xgb_maf_W30_s1 [niriksha-xgb]
+skip (done): mcnn_eLoad_W30_s0
+skip (done): mgru_eLoad_W30_s0
+skip (done): xgb_eLoad_W30_s0
+skip (done): linq_eLoad_W30_s0
+skip (done): xgb_tPos_W30_s0
+skip (done): linq_tPos_W30_s0
+skip (done): xgb_maf_W30_s0
+skip (done): linq_maf_W30_s0
+skip (done): mcnn_eLoad_W1_s0
+skip (done): cnn_eLoad_W30_s0
+skip (done): cnn_tPos_W30_s0
+skip (done): cnn_maf_W30_s0
+skip (done): mcnn_eLoad_W30_s1
+skip (done): mgru_eLoad_W30_s1
+skip (done): xgb_eLoad_W30_s1
+skip (done): linq_eLoad_W30_s1
+skip (done): xgb_tPos_W30_s1
+skip (done): linq_tPos_W30_s1
+=== 01:17:53 start xgb_maf_W30_s1 [niriksha-xgb]
+{"model": "xgb", "target": "maf", "window": 30, "seed": 1, "test_mae": 2.65, "cal_mae": 2.722}
+=== 01:18:34 start linq_maf_W30_s1 [niriksha]
+{"model": "ridge", "target": "maf", "window": 30, "seed": 1, "test_mae": 3.083, "cal_mae": 3.609}
+{"model": "linq", "target": "maf", "window": 30, "seed": 1, "test_mae": 3.009, "cal_mae": 3.342, "epochs_run": 8, "best_epoch": 5}
+=== 01:18:40 start mcnn_eLoad_W30_s2 [niriksha]
+{"model": "mcnn", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 14.618, "cal_mae": 14.297, "epochs_run": 31, "best_epoch": 28}
+{"model": "mcnn-noThr", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 15.792, "cal_mae": 14.39, "epochs_run": 31, "best_epoch": 28}
+{"model": "mcnn", "target": "tPos", "window": 30, "seed": 2, "test_mae": 1.859, "cal_mae": 2.349, "epochs_run": 31, "best_epoch": 28}
+{"model": "mcnn-noMaf", "target": "tPos", "window": 30, "seed": 2, "test_mae": 1.921, "cal_mae": 3.108, "epochs_run": 31, "best_epoch": 28}
+{"model": "mcnn", "target": "maf", "window": 30, "seed": 2, "test_mae": 3.176, "cal_mae": 2.732, "epochs_run": 31, "best_epoch": 28}
+{"model": "mcnn-noThr", "target": "maf", "window": 30, "seed": 2, "test_mae": 2.745, "cal_mae": 4.252, "epochs_run": 31, "best_epoch": 28}
+=== 01:26:36 start mgru_eLoad_W30_s2 [niriksha]
+{"model": "mgru", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 14.225, "cal_mae": 14.217, "epochs_run": 51, "best_epoch": 48}
+{"model": "mgru-noThr", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 15.71, "cal_mae": 13.852, "epochs_run": 51, "best_epoch": 48}
+{"model": "mgru", "target": "tPos", "window": 30, "seed": 2, "test_mae": 1.864, "cal_mae": 2.468, "epochs_run": 51, "best_epoch": 48}
+{"model": "mgru-noMaf", "target": "tPos", "window": 30, "seed": 2, "test_mae": 1.914, "cal_mae": 3.016, "epochs_run": 51, "best_epoch": 48}
+{"model": "mgru", "target": "maf", "window": 30, "seed": 2, "test_mae": 3.15, "cal_mae": 2.716, "epochs_run": 51, "best_epoch": 48}
+{"model": "mgru-noThr", "target": "maf", "window": 30, "seed": 2, "test_mae": 2.83, "cal_mae": 4.449, "epochs_run": 51, "best_epoch": 48}
+=== 01:35:57 start xgb_eLoad_W30_s2 [niriksha-xgb]
+{"model": "xgb", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 14.091, "cal_mae": 16.067}
+=== 01:36:49 start linq_eLoad_W30_s2 [niriksha]
+{"model": "ridge", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 15.735, "cal_mae": 19.109}
+{"model": "linq", "target": "eLoad", "window": 30, "seed": 2, "test_mae": 14.284, "cal_mae": 19.843, "epochs_run": 8, "best_epoch": 5}
+=== 01:36:56 start xgb_tPos_W30_s2 [niriksha-xgb]
+{"model": "xgb", "target": "tPos", "window": 30, "seed": 2, "test_mae": 1.845, "cal_mae": 2.136}
+=== 01:37:35 start linq_tPos_W30_s2 [niriksha]
+{"model": "ridge", "target": "tPos", "window": 30, "seed": 2, "test_mae": 2.286, "cal_mae": 3.146}
+{"model": "linq", "target": "tPos", "window": 30, "seed": 2, "test_mae": 2.031, "cal_mae": 2.808, "epochs_run": 15, "best_epoch": 12}
+=== 01:37:42 start xgb_maf_W30_s2 [niriksha-xgb]
+{"model": "xgb", "target": "maf", "window": 30, "seed": 2, "test_mae": 2.65, "cal_mae": 2.722}
+=== 01:38:27 start linq_maf_W30_s2 [niriksha]
+{"model": "ridge", "target": "maf", "window": 30, "seed": 2, "test_mae": 3.083, "cal_mae": 3.609}
+{"model": "linq", "target": "maf", "window": 30, "seed": 2, "test_mae": 3.037, "cal_mae": 3.37, "epochs_run": 8, "best_epoch": 5}
+=== 01:38:34 fold 0 seeds 0 1 2 finished. Results in results/fold0/

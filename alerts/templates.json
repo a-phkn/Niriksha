@@ -1,0 +1,101 @@
+{
+ "_note": "Niriksha alert templates. Placeholders: {reading} {direction} {value} {low} {high} {unit} {duration} {desc}. Original alert wording reviewed in Hindi and Kannada (27 Oct 2026). Additions of 27 Oct 2026 ('desc', 'recovered', 'stale', 'unsupported'): Hindi reviewed; Kannada review pending. Addition of 28 Oct 2026 ('confidence', frequency wording: Gigerenzer & Hoffrage 1995): Hindi and Kannada review pending. Addition of 28 Oct 2026 ('why' lines, LLM-drafted from measured results, one per alert at most): Hindi and Kannada review pending.",
+ "en": {
+  "readings": {
+   "eLoad": "Engine load",
+   "maf": "Airflow",
+   "tPos": "Throttle position"
+  },
+  "direction": {
+   "above": "above",
+   "below": "below"
+  },
+  "minutes": "{n} min",
+  "seconds": "{n} s",
+  "template": "{reading} has stayed {direction} its expected range for {duration}. Measured: {value} {unit}. Expected range for normal driving: {low}-{high} {unit}. The cause is not known. If this continues, get a diagnostic check. What this reading shows: {desc}.",
+  "desc": {
+   "eLoad": "how hard the engine is working compared with its maximum",
+   "maf": "how much air the engine takes in each second",
+   "tPos": "how far the throttle valve is open"
+  },
+  "recovered": "{reading} is back within its expected range. Measured: {value} {unit}. Expected range: {low}-{high} {unit}.",
+  "stale": "The engine readings have not changed for {duration}. The adapter or logger may have stopped updating. Alerts are paused until the readings change again.",
+  "unsupported": "This car does not report {reading}, so it is not monitored.",
+  "stale_minutes": "{n} min",
+  "stale_seconds": "{n} s",
+  "confidence": "On cars the system had not seen before, normal readings fell inside ranges like this about {k} in {n} times on average.",
+  "why": {
+   "stopped": "This happened while the car was stopped. In our tests, alerts while stopped occurred on {k} of {n} test cars, against {m} of {n} at moderate speed.",
+   "moderate": "This happened at moderate speed. In our tests, alerts at moderate speed occurred on only {m} of {n} test cars.",
+   "others_in": "At that moment, the other monitored readings were inside their expected ranges.",
+   "others_out": "At that moment, another reading ({other}) was also outside its expected range."
+  }
+ },
+ "hi": {
+  "readings": {
+   "eLoad": "इंजन लोड",
+   "maf": "हवा का प्रवाह (एयरफ़्लो)",
+   "tPos": "थ्रॉटल की स्थिति"
+  },
+  "direction": {
+   "above": "से ऊपर",
+   "below": "से नीचे"
+  },
+  "minutes": "{n} मिनट",
+  "seconds": "{n} सेकंड",
+  "template": "{reading} पिछले {duration} से अपनी अपेक्षित सीमा {direction} है। मापा गया: {value} {unit}। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: {low}-{high} {unit}। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: {desc}।",
+  "desc": {
+   "eLoad": "इंजन अपनी अधिकतम क्षमता की तुलना में कितनी मेहनत कर रहा है",
+   "maf": "इंजन हर सेकंड कितनी हवा अंदर लेता है",
+   "tPos": "थ्रॉटल वाल्व कितना खुला है"
+  },
+  "recovered": "{reading} फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: {value} {unit}। अपेक्षित सीमा: {low}-{high} {unit}।",
+  "stale": "इंजन रीडिंग पिछले {duration} से नहीं बदली हैं। हो सकता है एडैप्टर या लॉगर ने अपडेट करना बंद कर दिया हो। रीडिंग फिर से बदलने तक अलर्ट रोके गए हैं।",
+  "unsupported": "यह गाड़ी {reading} की जानकारी नहीं देती, इसलिए इसकी निगरानी नहीं की जा रही है।",
+  "stale_minutes": "{n} मिनट",
+  "stale_seconds": "{n} सेकंड",
+  "confidence": "जिन कारों को सिस्टम ने पहले नहीं देखा था, उन पर सामान्य रीडिंग औसतन लगभग {n} में से {k} बार ऐसी सीमा के अंदर रहीं।",
+  "why": {
+   "stopped": "यह तब हुआ जब कार रुकी हुई थी। हमारे परीक्षणों में, रुकी हुई कार पर अलर्ट {n} में से {k} टेस्ट कारों पर आए, जबकि मध्यम गति पर {n} में से {m} पर।",
+   "moderate": "यह मध्यम गति पर हुआ। हमारे परीक्षणों में, मध्यम गति पर अलर्ट {n} में से केवल {m} टेस्ट कार पर आए।",
+   "others_in": "उस समय बाकी निगरानी वाली रीडिंग अपनी अपेक्षित सीमा के अंदर थीं।",
+   "others_out": "उस समय एक और रीडिंग ({other}) भी अपनी अपेक्षित सीमा से बाहर थी।"
+  }
+ },
+ "kn": {
+  "readings": {
+   "eLoad": "ಎಂಜಿನ್ ಲೋಡ್",
+   "maf": "ಗಾಳಿಯ ಹರಿವು (ಏರ್‌ಫ್ಲೋ)",
+   "tPos": "ಥ್ರಾಟಲ್ ಸ್ಥಾನ"
+  },
+  "direction": {
+   "above": "ಹೆಚ್ಚಾಗಿದೆ",
+   "below": "ಕಡಿಮೆಯಾಗಿದೆ"
+  },
+  "minutes": "{n} ನಿಮಿಷಗಳಿಂದ",
+  "seconds": "{n} ಸೆಕೆಂಡುಗಳಿಂದ",
+  "template": "ಕಳೆದ {duration} {reading} ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ {direction}. ಅಳೆದ ಮೌಲ್ಯ: {value} {unit}. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: {low}-{high} {unit}. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: {desc}.",
+  "desc": {
+   "eLoad": "ಎಂಜಿನ್ ತನ್ನ ಗರಿಷ್ಠ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಎಷ್ಟು ಶ್ರಮಿಸುತ್ತಿದೆ",
+   "maf": "ಎಂಜಿನ್ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಗಾಳಿಯನ್ನು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ",
+   "tPos": "ಥ್ರಾಟಲ್ ಕವಾಟ ಎಷ್ಟು ತೆರೆದಿದೆ"
+  },
+  "recovered": "{reading} ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: {value} {unit}. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: {low}-{high} {unit}.",
+  "stale": "ಕಳೆದ {duration} ಎಂಜಿನ್ ರೀಡಿಂಗ್‌ಗಳು ಬದಲಾಗಿಲ್ಲ. ಅಡಾಪ್ಟರ್ ಅಥವಾ ಲಾಗರ್ ನವೀಕರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿರಬಹುದು. ರೀಡಿಂಗ್‌ಗಳು ಮತ್ತೆ ಬದಲಾಗುವವರೆಗೆ ಎಚ್ಚರಿಕೆಗಳನ್ನು ತಡೆಹಿಡಿಯಲಾಗಿದೆ.",
+  "unsupported": "ಈ ವಾಹನ {reading} ಮಾಹಿತಿಯನ್ನು ನೀಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಲಾಗುತ್ತಿಲ್ಲ.",
+  "stale_minutes": "{n} ನಿಮಿಷಗಳಿಂದ",
+  "stale_seconds": "{n} ಸೆಕೆಂಡುಗಳಿಂದ",
+  "confidence": "ವ್ಯವಸ್ಥೆ ಹಿಂದೆ ನೋಡದ ಕಾರುಗಳಲ್ಲಿ, ಸಾಮಾನ್ಯ ರೀಡಿಂಗ್‌ಗಳು ಸರಾಸರಿ ಸುಮಾರು {n} ರಲ್ಲಿ {k} ಬಾರಿ ಇಂತಹ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು.",
+  "why": {
+   "stopped": "ಕಾರು ನಿಂತಿದ್ದಾಗ ಇದು ಸಂಭವಿಸಿತು. ನಮ್ಮ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ, ಕಾರು ನಿಂತಿದ್ದಾಗ ಎಚ್ಚರಿಕೆಗಳು {n} ರಲ್ಲಿ {k} ಪರೀಕ್ಷಾ ಕಾರುಗಳಲ್ಲಿ ಬಂದವು; ಮಧ್ಯಮ ವೇಗದಲ್ಲಿ {n} ರಲ್ಲಿ {m} ಕಾರಿನಲ್ಲಿ ಮಾತ್ರ.",
+   "moderate": "ಮಧ್ಯಮ ವೇಗದಲ್ಲಿ ಇದು ಸಂಭವಿಸಿತು. ನಮ್ಮ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ, ಮಧ್ಯಮ ವೇಗದಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು {n} ರಲ್ಲಿ {m} ಪರೀಕ್ಷಾ ಕಾರಿನಲ್ಲಿ ಮಾತ್ರ ಬಂದವು.",
+   "others_in": "ಆ ಸಮಯದಲ್ಲಿ ಉಳಿದ ಮೇಲ್ವಿಚಾರಣೆಯ ರೀಡಿಂಗ್‌ಗಳು ತಮ್ಮ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು.",
+   "others_out": "ಆ ಸಮಯದಲ್ಲಿ ಇನ್ನೊಂದು ರೀಡಿಂಗ್ ({other}) ಕೂಡ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯಿಂದ ಹೊರಗಿತ್ತು."
+  }
+ },
+ "units": {
+  "eLoad": "%",
+  "maf": "g/s",
+  "tPos": "%"
+ }
+}

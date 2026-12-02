@@ -1,0 +1,29 @@
+{
+ "model": "cnn",
+ "target": "eLoad",
+ "window": 10,
+ "n_val": 148450,
+ "mae": 14.218600273132324,
+ "mae_scaled": 0.5339974164962769,
+ "seconds": 22.3,
+ "raw_cov_5_95": 0.8986527450319973,
+ "by_regime_mae": {
+  "stopped": 9.692516326904297,
+  "crawl": 12.94776725769043,
+  "moderate": 13.740242004394531,
+  "higher": 19.46257972717285
+ },
+ "by_regime_n": {
+  "stopped": 16329,
+  "crawl": 15147,
+  "moderate": 90953,
+  "higher": 25907
+ },
+ "epochs": 3,
+ "epoch_seconds": [
+  5.4,
+  6.4,
+  6.2
+ ],
+ "train_windows": 106750
+}

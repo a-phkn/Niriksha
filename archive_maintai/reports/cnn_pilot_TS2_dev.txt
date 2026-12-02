@@ -1,0 +1,53 @@
+TEST SETTINGS (not for reporting): seeds [0, 1, 2], max epochs 100
+Sensors (1): TS2; loaded in 0 s
+Lane lengths before global pooling: TS2 60->60
+Training pool 870 cycles: 740 fit + 130 held out (13 runs) to choose epochs
+seed 0: epochs 47; dev macro-F1 cooler: 1.000, valve: 0.132, pump: 0.335, accumulator: 0.348  (26 s)
+seed 1: epochs 52; dev macro-F1 cooler: 1.000, valve: 0.103, pump: 0.281, accumulator: 0.351  (28 s)
+seed 2: epochs 37; dev macro-F1 cooler: 1.000, valve: 0.132, pump: 0.348, accumulator: 0.350  (21 s)
+
+== CNN (pilot_TS2) vs LDA on the development pool (290 cycles, 29 runs) ==
+
+cooler (grades [3, 20, 100])
+  CNN dev macro-F1 per seed: 1.000, 1.000, 1.000; mean 1.000, range 1.000-1.000
+  CNN training-pool macro-F1 (mean over seeds): 1.000
+  LDA dev macro-F1: 1.000
+  CNN mean minus LDA: +0.000, paired 95% interval over runs [+0.000, +0.000]
+  CNN confusion summed over 3 seeds (rows true, cols predicted):
+      270     0     0
+        0   330     0
+        0     0   270
+
+valve (grades [73, 80, 90, 100])
+  CNN dev macro-F1 per seed: 0.132, 0.103, 0.132; mean 0.122, range 0.103-0.132
+  CNN training-pool macro-F1 (mean over seeds): 0.339
+  LDA dev macro-F1: 0.278
+  CNN mean minus LDA: -0.155, paired 95% interval over runs [-0.273, -0.034]
+  CNN confusion summed over 3 seeds (rows true, cols predicted):
+       22    90   100    58
+       70     0   111    89
+       60     0    30    60
+       50     0    70    60
+
+pump (grades [0, 1, 2])
+  CNN dev macro-F1 per seed: 0.335, 0.281, 0.348; mean 0.321, range 0.281-0.348
+  CNN training-pool macro-F1 (mean over seeds): 0.552
+  LDA dev macro-F1: 0.419
+  CNN mean minus LDA: -0.097, paired 95% interval over runs [-0.264, +0.078]
+  CNN confusion summed over 3 seeds (rows true, cols predicted):
+      119   115     6
+       71    49    60
+      127   209   114
+
+accumulator (grades [90, 100, 115, 130])
+  CNN dev macro-F1 per seed: 0.348, 0.351, 0.350; mean 0.350, range 0.348-0.351
+  CNN training-pool macro-F1 (mean over seeds): 0.560
+  LDA dev macro-F1: 0.301
+  CNN mean minus LDA: +0.049, paired 95% interval over runs [-0.101, +0.201]
+  CNN confusion summed over 3 seeds (rows true, cols predicted):
+       60    36   114     0
+       30     0    93    27
+        0    10   187    43
+        0     0   150   120
+
+Reading: an interval containing 0 means no measurable CNN-LDA difference on these runs.

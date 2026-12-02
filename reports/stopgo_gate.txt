@@ -1,0 +1,50 @@
+POST-HOC, NOT PRE-REGISTERED: monitor only while moving (stopped = speed <= 0.5 km/h), masked CNN, test cars, 45 s rule
+Test driving stopped: 31 of 334 h (9%) (engine-load rows)
+
+Alert events per driving hour on unmodified driving (mean of 3 seeds per car)
+  always      : median 0.107/h, mean 0.822, worst 7.18 (car 11), above 0.1/h: 6/12, above 1/h: 2/12
+     per car: 1:0.19 2:0.00 4:0.00 11:7.18 12:0.14 13:0.00 35:0.18 37:1.35 43:0.07 45:0.01 47:0.06 53:0.68
+  moving only : median 0.005/h, mean 0.387, worst 3.81 (car 11), above 0.1/h: 3/12, above 1/h: 1/12
+     per car: 1:0.00 2:0.00 4:0.00 11:3.81 12:0.09 13:0.00 35:0.00 37:0.40 43:0.00 45:0.01 47:0.06 53:0.28
+Check: the 'always' row must equal Phase 1 (median 0.107/h, mean 0.822, worst 7.18 car 11)
+
+Official fault set, share caught (mean over cars; faults dropped because the undamaged copy already alerts: always 104, moving only 72)
+===== Engine load
+  bias +1 SD     always   6.6%   moving only   3.9%   (check: official 6.6%)
+  bias -1 SD     always   5.5%   moving only   3.2%   (check: official 5.5%)
+  drift +2 SD    always   9.8%   moving only   5.8%   (check: official 9.8%)
+  drift -2 SD    always   6.0%   moving only   3.3%   (check: official 6.0%)
+  noise +2 SD    always   0.0%   moving only   0.0%
+  stuck          always   7.6%   moving only   5.0%   (check: official 7.6%)
+  spike +2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  spike -2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  bias +0.5 SD   always   1.8%   moving only   0.1%   (check: official 1.8%)
+  bias -0.5 SD   always   0.8%   moving only   0.0%   (check: official 0.8%)
+  drift +0.5 SD  always   0.6%   moving only   0.0%   (check: official 0.6%)
+  drift -0.5 SD  always   0.1%   moving only   0.0%   (check: official 0.1%)
+===== Throttle
+  bias +1 SD     always  55.9%   moving only  44.7%   (check: official 55.9%)
+  bias -1 SD     always  63.1%   moving only  50.9%   (check: official 63.1%)
+  drift +2 SD    always  56.9%   moving only  42.8%   (check: official 56.9%)
+  drift -2 SD    always  64.7%   moving only  51.9%   (check: official 64.7%)
+  noise +2 SD    always   8.6%   moving only   5.8%
+  stuck          always  11.5%   moving only   7.9%   (check: official 11.5%)
+  spike +2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  spike -2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  bias +0.5 SD   always  21.5%   moving only  11.5%   (check: official 21.5%)
+  bias -0.5 SD   always  35.7%   moving only  27.6%   (check: official 35.7%)
+  drift +0.5 SD  always   4.8%   moving only   0.2%   (check: official 4.8%)
+  drift -0.5 SD  always  14.9%   moving only   9.1%   (check: official 14.9%)
+===== Airflow
+  bias +1 SD     always  26.1%   moving only  19.1%   (check: official 26.1%)
+  bias -1 SD     always  32.4%   moving only  26.2%   (check: official 32.4%)
+  drift +2 SD    always  39.1%   moving only  29.0%   (check: official 39.1%)
+  drift -2 SD    always  38.3%   moving only  30.3%   (check: official 38.3%)
+  noise +2 SD    always   0.2%   moving only   0.0%
+  stuck          always   9.2%   moving only   8.2%   (check: official 9.2%)
+  spike +2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  spike -2 SD    always   0.0%   moving only   0.0%   (check: official 0.0%)
+  bias +0.5 SD   always   3.1%   moving only   1.0%   (check: official 3.1%)
+  bias -0.5 SD   always  10.3%   moving only   6.8%   (check: official 10.3%)
+  drift +0.5 SD  always   0.8%   moving only   0.0%   (check: official 0.8%)
+  drift -0.5 SD  always   2.0%   moving only   1.9%   (check: official 2.0%)

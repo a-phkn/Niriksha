@@ -1,0 +1,194 @@
+== A. Physical sensor files ==
+PS1   rows 2205, columns [6000]  ok
+PS2   rows 2205, columns [6000]  ok
+PS3   rows 2205, columns [6000]  ok
+PS4   rows 2205, columns [6000]  ok
+PS5   rows 2205, columns [6000]  ok
+PS6   rows 2205, columns [6000]  ok
+EPS1  rows 2205, columns [6000]  ok
+FS1   rows 2205, columns [600]  ok
+FS2   rows 2205, columns [600]  ok
+TS1   rows 2205, columns [60]  ok
+TS2   rows 2205, columns [60]  ok
+TS3   rows 2205, columns [60]  ok
+TS4   rows 2205, columns [60]  ok
+VS1   rows 2205, columns [60]  ok
+All 14 physical files present with documented shape: True
+
+== B. Stable cycles ==
+profile.txt rows: 2205
+Stable (flag 0): 1449   possibly not stable (flag 1): 756   plan expects 1449 / 756
+
+== C. Condition grades and combinations (stable cycles) ==
+cooler       3: 480, 20: 480, 100: 489
+valve        73: 360, 80: 360, 90: 360, 100: 369
+pump         0: 489, 1: 480, 2: 480
+accumulator  90: 369, 100: 360, 115: 360, 130: 360
+Distinct 4-part combinations: 144; cycles per combination min 10, median 10, max 19
+
+== D. Condition runs and trial three-pool split ==
+Runs (all cycles): 194; length min 1, median 10, max 210
+Stable cycles per run: min 0, median 10, max 19
+Trial: split (0.6, 0.2, 0.2), gap 5 stable cycles between blocks; runs too short to split: 193 of 194
+Pool sizes: train 5, dev 2, test 2
+Cycles per grade per pool:
+  cooler          3: train    0  dev    0  test    0   <-- MISSING
+  cooler         20: train    0  dev    0  test    0   <-- MISSING
+  cooler        100: train    5  dev    2  test    2
+  valve          73: train    0  dev    0  test    0   <-- MISSING
+  valve          80: train    0  dev    0  test    0   <-- MISSING
+  valve          90: train    0  dev    0  test    0   <-- MISSING
+  valve         100: train    5  dev    2  test    2
+  pump            0: train    5  dev    2  test    2
+  pump            1: train    0  dev    0  test    0   <-- MISSING
+  pump            2: train    0  dev    0  test    0   <-- MISSING
+  accumulator    90: train    5  dev    2  test    2
+  accumulator   100: train    0  dev    0  test    0   <-- MISSING
+  accumulator   115: train    0  dev    0  test    0   <-- MISSING
+  accumulator   130: train    0  dev    0  test    0   <-- MISSING
+Every grade present in every pool: False
+
+== E. Correlation between nearby stable cycles, within runs ==
+Per-cycle sensor mean minus its run mean, correlated with the value k cycles later.
+PS1   r at k=1,2,5,10,20,30: -0.19, -0.21, -0.12, +nan, +nan, +nan   first k with |r| < 0.1: 3
+FS1   r at k=1,2,5,10,20,30: -0.20, -0.21, -0.11, +nan, +nan, +nan   first k with |r| < 0.1: 3
+TS1   r at k=1,2,5,10,20,30: +0.72, +0.49, -0.47, +nan, +nan, +nan   first k with |r| < 0.1: None
+EPS1  r at k=1,2,5,10,20,30: -0.19, -0.21, -0.12, +nan, +nan, +nan   first k with |r| < 0.1: 3
+The 0.1 cut-off is a reading aid, not a rule; choose the gap from these values and record why.
+
+== F. EPS1 mean motor power by grade (stable cycles) ==
+cooler       3: 2504 W; 20: 2472 W; 100: 2552 W   variance explained by grade: 0.19
+valve        73: 2512 W; 80: 2509 W; 90: 2509 W; 100: 2509 W   variance explained by grade: 0.00
+pump         0: 2470 W; 1: 2519 W; 2: 2541 W   variance explained by grade: 0.15
+accumulator  90: 2516 W; 100: 2527 W; 115: 2518 W; 130: 2478 W   variance explained by grade: 0.06
+Motor power varies with grade for: cooler, pump, accumulator (variance explained >= 0.05, a reading aid). By the plan's rule (keep the term only if power differs across grades), the energy term stays.
+Scale: mean 2510 W over 60 s = Rs 0.28 per cycle at Rs 6.6/kWh (tariff unconfirmed). Largest gap between grades: 80 W (cooler) = Rs 0.009 per cycle.
+For comparison, the plan's illustrative downtime cost is about Rs 25,500 per factory-hour. Whether a term this size is worth keeping is a team decision, recorded with these numbers.
+
+== G. Drift across run boundaries, in chronological cycle order ==
+Each stable cycle's sensor mean minus the mean of its 4-part condition combination,
+correlated with the cycle k positions later in the original sequence (stable pairs only).
+TS1:
+  k= 1: all pairs r +0.45 (n 1413); pairs crossing a run boundary r -0.74 (n 108)
+  k= 2: all pairs r +0.13 (n 1401); pairs crossing a run boundary r -0.60 (n 240)
+  k= 3: all pairs r -0.07 (n 1389); pairs crossing a run boundary r -0.48 (n 372)
+  k= 5: all pairs r -0.36 (n 1365); pairs crossing a run boundary r -0.24 (n 636)
+  k=10: all pairs r +0.50 (n 1305); pairs crossing a run boundary r +0.50 (n 1296)
+  k=20: all pairs r +0.29 (n 1266); pairs crossing a run boundary r +0.29 (n 1266)
+  k=30: all pairs r +0.11 (n 1236); pairs crossing a run boundary r +0.11 (n 1236)
+PS1:
+  k= 1: all pairs r -0.17 (n 1413); pairs crossing a run boundary r +0.14 (n 108)
+  k= 2: all pairs r -0.18 (n 1401); pairs crossing a run boundary r -0.10 (n 240)
+  k= 3: all pairs r -0.00 (n 1389); pairs crossing a run boundary r +0.02 (n 372)
+  k= 5: all pairs r -0.11 (n 1365); pairs crossing a run boundary r -0.10 (n 636)
+  k=10: all pairs r +0.00 (n 1305); pairs crossing a run boundary r +0.00 (n 1296)
+  k=20: all pairs r +0.08 (n 1266); pairs crossing a run boundary r +0.08 (n 1266)
+  k=30: all pairs r +0.05 (n 1236); pairs crossing a run boundary r +0.05 (n 1236)
+Read this before choosing how many edge cycles to drop; dropping edges may not remove drift leakage.
+
+== H. Whole-run split candidates (validation only; nothing is chosen or frozen) ==
+Rules fixed before running: each run goes to exactly one pool; runs are taken in a set order and
+assigned to train until 60% of stable cycles, dev until 80%, test after. Two orders only:
+  contiguous = chronological; shuffled = one permutation with seed 0 (no other seeds tried).
+Edge cycles dropped at each run's start and end: 0, 2, 5 (all reported). Adequate = >= 30 cycles per grade per pool.
+No model is fitted in this audit; the test pool is only defined here, and its fingerprint is printed.
+
+[contiguous, edge 0] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 870/290/289; distinct combinations 87/29/28; shared combinations train-dev 0, train-test 0, dev-test 0
+    cooler          3: train  480  dev    0  test    0   <-- MISSING
+    cooler         20: train  390  dev   90  test    0   <-- MISSING
+    cooler        100: train    0  dev  200  test  289   <-- MISSING
+    valve          73: train  220  dev   70  test   70
+    valve          80: train  220  dev   70  test   70
+    valve          90: train  220  dev   70  test   70
+    valve         100: train  210  dev   80  test   79
+    pump            0: train  280  dev   80  test  129
+    pump            1: train  280  dev  120  test   80
+    pump            2: train  310  dev   90  test   80
+    accumulator    90: train  150  dev   90  test  129
+    accumulator   100: train  240  dev    0  test  120   <-- MISSING
+    accumulator   115: train  240  dev   80  test   40
+    accumulator   130: train  240  dev  120  test    0   <-- MISSING
+  smallest grade count: 0 (cooler 3); test fingerprint 68c5b93f9c9b; meets the fixed criteria: NO
+
+[contiguous, edge 2] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 522/174/177; distinct combinations 87/29/28; shared combinations train-dev 0, train-test 0, dev-test 0
+  smallest grade count: 0 (cooler 3); test fingerprint d33b1360ad4f; meets the fixed criteria: NO
+
+[contiguous, edge 5] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 0/0/9; distinct combinations 0/0/1; shared combinations train-dev 0, train-test 0, dev-test 0
+  smallest grade count: 0 (cooler 3); test fingerprint fd5dc56b3360; meets the fixed criteria: NO
+
+[shuffled, edge 0] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 870/290/289; distinct combinations 87/29/28; shared combinations train-dev 0, train-test 0, dev-test 0
+    cooler          3: train  310  dev   90  test   80
+    cooler         20: train  270  dev  110  test  100
+    cooler        100: train  290  dev   90  test  109
+    valve          73: train  210  dev   90  test   60
+    valve          80: train  180  dev   90  test   90
+    valve          90: train  260  dev   50  test   50
+    valve         100: train  220  dev   60  test   89
+    pump            0: train  300  dev   80  test  109
+    pump            1: train  310  dev   60  test  110
+    pump            2: train  260  dev  150  test   70
+    accumulator    90: train  210  dev   70  test   89
+    accumulator   100: train  200  dev   50  test  110
+    accumulator   115: train  240  dev   80  test   40
+    accumulator   130: train  220  dev   90  test   50
+  smallest grade count: 40 (accumulator 115); test fingerprint d99c178bcd32; meets the fixed criteria: YES
+
+[shuffled, edge 2] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 522/174/177; distinct combinations 87/29/28; shared combinations train-dev 0, train-test 0, dev-test 0
+  smallest grade count: 24 (accumulator 115); test fingerprint c0ece502f7cc; meets the fixed criteria: NO
+
+[shuffled, edge 5] runs train/dev/test 87/29/28; runs in more than one pool: none
+  usable cycles 0/0/9; distinct combinations 0/0/1; shared combinations train-dev 0, train-test 0, dev-test 0
+  smallest grade count: 0 (cooler 3); test fingerprint fd5dc56b3360; meets the fixed criteria: NO
+
+== I. Definitions and count reconciliation ==
+Run = maximal sequence of consecutive cycles (in file order, all 2,205) with the same 4 condition labels.
+Stable flag is NOT part of the run definition. Splits use only runs with at least one stable cycle.
+Runs: 194 total = 144 with >= 1 stable cycle + 50 with none.
+Distinct combinations among the 144 usable runs: 144; combinations appearing in more than one usable run: 0.
+Usable runs whose first cycle is flagged not stable: 0 of 144 (if 0, the stable flag does not screen out the first cycle after a condition change).
+Edge rule: drop cycles within `edge` positions of a run's first or last cycle (positions count all cycles), keep the stable rest.
+  edge 0: total kept 1449; length 10 with 10 stable: 143 runs keep [10]; length 19 with 19 stable: 1 runs keep [19]
+  edge 2: total kept 873; length 10 with 10 stable: 143 runs keep [6]; length 19 with 19 stable: 1 runs keep [15]
+  edge 5: total kept 9; length 10 with 10 stable: 143 runs keep [0]; length 19 with 19 stable: 1 runs keep [9]
+
+== J. TS1 by position within a run (stable cycles, minus combination mean) ==
+Question: is the alternating correlation in G a shared within-run shape? If so, the mean below changes
+systematically with position and position explains a large share of the variance.
+  position  1: mean -0.001 C, sd 0.091, runs 144
+  position  2: mean -0.002 C, sd 0.070, runs 144
+  position  3: mean -0.003 C, sd 0.057, runs 144
+  position  4: mean -0.004 C, sd 0.040, runs 144
+  position  5: mean -0.005 C, sd 0.023, runs 144
+  position  6: mean -0.002 C, sd 0.030, runs 144
+  position  7: mean +0.003 C, sd 0.045, runs 144
+  position  8: mean +0.001 C, sd 0.048, runs 144
+  position  9: mean +0.006 C, sd 0.073, runs 144
+  position 10: mean +0.009 C, sd 0.091, runs 144
+  position 11: mean -0.023 C, sd 0.000, runs 1
+  position 12: mean -0.020 C, sd 0.000, runs 1
+  position 13: mean -0.017 C, sd 0.000, runs 1
+  position 14: mean -0.029 C, sd 0.000, runs 1
+  position 15: mean -0.036 C, sd 0.000, runs 1
+  position 16: mean -0.029 C, sd 0.000, runs 1
+  position 17: mean -0.031 C, sd 0.000, runs 1
+  position 18: mean -0.025 C, sd 0.000, runs 1
+  position 19: mean -0.028 C, sd 0.000, runs 1
+  share of TS1 residual variance explained by position: 0.01
+
+== K. Run boundaries: temperature continuity and carry-over ==
+Boundaries into usable runs: 144; of these the cooler grade changes at 0.
+  (If this is small, 'predict the previous cooler grade' cannot test carry-over: the answer is usually the current grade.)
+Jump from last TS1 sample of one cycle to first sample of the next: median 0.011 C across boundaries, 0.012 C within runs.
+  Reference: 8.785 C between randomly paired cycles (fixed seed 2).
+  (Boundary jumps close to within-run jumps and far below the random reference mean cycles were recorded back to back,
+   so a cycle's starting temperature is set by the cycle before it, including across a condition change.)
+Carry-over test on 144 boundaries (x = previous cycle's TS1 minus this combination's mean;
+  carry-over predicts a positive slope that is largest for the first cycle; runs with < 5 stable cycles skipped):
+  slope for first cycle +0.709, middle cycle -0.109, last cycle -0.621
+  first minus middle: +0.818, 95% bootstrap interval [+0.736, +0.886] (2,000 resamples of boundaries)
+  Reading: an interval entirely above 0 supports carry-over into the first cycle; an interval containing 0 does not.

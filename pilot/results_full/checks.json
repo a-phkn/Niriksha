@@ -1,0 +1,38 @@
+{
+ "load_airflow": {
+  "4": {
+   "corr_load_maf": 0.8280549887378695,
+   "corr_load_maf_per_rpm": 0.8230244458999351
+  },
+  "13": {
+   "corr_load_maf": 0.30449691746340224,
+   "corr_load_maf_per_rpm": 0.3525722564572758
+  },
+  "47": {
+   "corr_load_maf": 0.2737241022048515,
+   "corr_load_maf_per_rpm": 0.30895122461690555
+  },
+  "53": {
+   "corr_load_maf": 0.13836050921418153,
+   "corr_load_maf_per_rpm": 0.21268075899786076
+  }
+ },
+ "car53_throttle_zero": {
+  "stopped": {
+   "share_zero": 0.9915951945759323,
+   "share_zero_with_load_zero": 0.0022686811715217493
+  },
+  "crawl": {
+   "share_zero": 0.787780139363448,
+   "share_zero_with_load_zero": 0.005771660803934292
+  },
+  "moderate": {
+   "share_zero": 0.34884339381952206,
+   "share_zero_with_load_zero": 0.2600026205138589
+  },
+  "higher": {
+   "share_zero": 0.2675650430582768,
+   "share_zero_with_load_zero": 0.666354463791562
+  }
+ }
+}

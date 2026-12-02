@@ -1,0 +1,74 @@
+NIRIKSHA ALERT MESSAGES FROM REAL MODEL OUTPUT (Phase 1 item 10, 28 Oct 2026)
+Test cars, masked temporal CNN seed 0, pre-registered ranges, 45 s on-delay/off-delay. No fault is recorded in this
+data, so these alerts have no known cause; the messages say so. Hindi and Kannada: original alert wording reviewed
+(27 Oct); 'desc', 'recovered' and 'confidence' lines still need native-speaker review (Kannada) / (Hindi: confidence only).
+
+Episodes: 123; with a 'back to normal' message in the same stretch: 94
+'Why' car counts (cautious over 3 seeds; per seed stopped/moderate/total = [(5, 1, 12), (6, 1, 12), (6, 1, 12)]): alerts while stopped on 5 of 12 test cars, at moderate speed on 1 of 12
+'Why' lines used: others_out: 59, stopped: 44, moderate: 7, others_in: 13, none: 0
+Fact-check over every message of every episode in 3 languages: 651 of 651 pass
+
+=== typical eLoad: fold 3, car 37, 0 km/h at alert, episode 75 s, largest deviation 21.3
+  [alert] evidence: {"reading": "eLoad", "value": 55.69, "low": 24.515, "high": 48.696, "duration_s": 45, "cov_k": 8, "cov_n": 10, "speed_kmh": 0.0, "others": [{"reading": "tPos", "inside": true}], "why": "stopped", "why_k": 5, "why_m": 1, "why_n": 12}
+    [en] Engine load has stayed above its expected range for 45 s. Measured: 55.7 %. Expected range for normal driving: 24.5-48.7 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how hard the engine is working compared with its maximum. On cars the system had not seen before, normal readings fell inside ranges like this about 8 in 10 times on average. This happened while the car was stopped. In our tests, alerts while stopped occurred on 5 of 12 test cars, against 1 of 12 at moderate speed.
+         fact-check: PASS
+    [hi] इंजन लोड पिछले 45 सेकंड से अपनी अपेक्षित सीमा से ऊपर है। मापा गया: 55.7 %। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 24.5-48.7 %। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: इंजन अपनी अधिकतम क्षमता की तुलना में कितनी मेहनत कर रहा है। जिन कारों को सिस्टम ने पहले नहीं देखा था, उन पर सामान्य रीडिंग औसतन लगभग 10 में से 8 बार ऐसी सीमा के अंदर रहीं। यह तब हुआ जब कार रुकी हुई थी। हमारे परीक्षणों में, रुकी हुई कार पर अलर्ट 12 में से 5 टेस्ट कारों पर आए, जबकि मध्यम गति पर 12 में से 1 पर।
+         fact-check: PASS
+    [kn] ಕಳೆದ 45 ಸೆಕೆಂಡುಗಳಿಂದ ಎಂಜಿನ್ ಲೋಡ್ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 55.7 %. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 24.5-48.7 %. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಎಂಜಿನ್ ತನ್ನ ಗರಿಷ್ಠ ಸಾಮರ್ಥ್ಯಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಎಷ್ಟು ಶ್ರಮಿಸುತ್ತಿದೆ. ವ್ಯವಸ್ಥೆ ಹಿಂದೆ ನೋಡದ ಕಾರುಗಳಲ್ಲಿ, ಸಾಮಾನ್ಯ ರೀಡಿಂಗ್‌ಗಳು ಸರಾಸರಿ ಸುಮಾರು 10 ರಲ್ಲಿ 8 ಬಾರಿ ಇಂತಹ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು. ಕಾರು ನಿಂತಿದ್ದಾಗ ಇದು ಸಂಭವಿಸಿತು. ನಮ್ಮ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ, ಕಾರು ನಿಂತಿದ್ದಾಗ ಎಚ್ಚರಿಕೆಗಳು 12 ರಲ್ಲಿ 5 ಪರೀಕ್ಷಾ ಕಾರುಗಳಲ್ಲಿ ಬಂದವು; ಮಧ್ಯಮ ವೇಗದಲ್ಲಿ 12 ರಲ್ಲಿ 1 ಕಾರಿನಲ್ಲಿ ಮಾತ್ರ.
+         fact-check: PASS
+  [recovered] evidence: {"reading": "eLoad", "value": 64.31, "low": 20.785, "high": 71.973}
+    [en] Engine load is back within its expected range. Measured: 64.3 %. Expected range: 20.8-72 %.
+         fact-check: PASS
+    [hi] इंजन लोड फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: 64.3 %। अपेक्षित सीमा: 20.8-72 %।
+         fact-check: PASS
+    [kn] ಎಂಜಿನ್ ಲೋಡ್ ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: 64.3 %. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 20.8-72 %.
+         fact-check: PASS
+
+=== typical tPos: fold 3, car 37, 80 km/h at alert, episode 55 s, largest deviation 6.0
+  [alert] evidence: {"reading": "tPos", "value": 24.31, "low": 18.115, "high": 21.472, "duration_s": 45, "cov_k": 8, "cov_n": 10, "speed_kmh": 80.0, "others": [{"reading": "eLoad", "inside": false}], "why": "others_out", "why_other": "eLoad"}
+    [en] Throttle position has stayed above its expected range for 45 s. Measured: 24.3 %. Expected range for normal driving: 18.1-21.5 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how far the throttle valve is open. On cars the system had not seen before, normal readings fell inside ranges like this about 8 in 10 times on average. At that moment, another reading (Engine load) was also outside its expected range.
+         fact-check: PASS
+    [hi] थ्रॉटल की स्थिति पिछले 45 सेकंड से अपनी अपेक्षित सीमा से ऊपर है। मापा गया: 24.3 %। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 18.1-21.5 %। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: थ्रॉटल वाल्व कितना खुला है। जिन कारों को सिस्टम ने पहले नहीं देखा था, उन पर सामान्य रीडिंग औसतन लगभग 10 में से 8 बार ऐसी सीमा के अंदर रहीं। उस समय एक और रीडिंग (इंजन लोड) भी अपनी अपेक्षित सीमा से बाहर थी।
+         fact-check: PASS
+    [kn] ಕಳೆದ 45 ಸೆಕೆಂಡುಗಳಿಂದ ಥ್ರಾಟಲ್ ಸ್ಥಾನ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 24.3 %. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 18.1-21.5 %. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಥ್ರಾಟಲ್ ಕವಾಟ ಎಷ್ಟು ತೆರೆದಿದೆ. ವ್ಯವಸ್ಥೆ ಹಿಂದೆ ನೋಡದ ಕಾರುಗಳಲ್ಲಿ, ಸಾಮಾನ್ಯ ರೀಡಿಂಗ್‌ಗಳು ಸರಾಸರಿ ಸುಮಾರು 10 ರಲ್ಲಿ 8 ಬಾರಿ ಇಂತಹ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು. ಆ ಸಮಯದಲ್ಲಿ ಇನ್ನೊಂದು ರೀಡಿಂಗ್ (ಎಂಜಿನ್ ಲೋಡ್) ಕೂಡ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯಿಂದ ಹೊರಗಿತ್ತು.
+         fact-check: PASS
+  [recovered] evidence: {"reading": "tPos", "value": 23.53, "low": 20.409, "high": 24.762}
+    [en] Throttle position is back within its expected range. Measured: 23.5 %. Expected range: 20.4-24.8 %.
+         fact-check: PASS
+    [hi] थ्रॉटल की स्थिति फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: 23.5 %। अपेक्षित सीमा: 20.4-24.8 %।
+         fact-check: PASS
+    [kn] ಥ್ರಾಟಲ್ ಸ್ಥಾನ ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: 23.5 %. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 20.4-24.8 %.
+         fact-check: PASS
+
+=== typical maf: fold 0, car 11, 0 km/h at alert, episode 80 s, largest deviation 6.8
+  [alert] evidence: {"reading": "maf", "value": 10.47, "low": 12.584, "high": 20.331, "duration_s": 45, "cov_k": 8, "cov_n": 10, "speed_kmh": 0.0, "others": [{"reading": "eLoad", "inside": false}], "why": "others_out", "why_other": "eLoad"}
+    [en] Airflow has stayed below its expected range for 45 s. Measured: 10.5 g/s. Expected range for normal driving: 12.6-20.3 g/s. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how much air the engine takes in each second. On cars the system had not seen before, normal readings fell inside ranges like this about 8 in 10 times on average. At that moment, another reading (Engine load) was also outside its expected range.
+         fact-check: PASS
+    [hi] हवा का प्रवाह (एयरफ़्लो) पिछले 45 सेकंड से अपनी अपेक्षित सीमा से नीचे है। मापा गया: 10.5 g/s। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 12.6-20.3 g/s। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: इंजन हर सेकंड कितनी हवा अंदर लेता है। जिन कारों को सिस्टम ने पहले नहीं देखा था, उन पर सामान्य रीडिंग औसतन लगभग 10 में से 8 बार ऐसी सीमा के अंदर रहीं। उस समय एक और रीडिंग (इंजन लोड) भी अपनी अपेक्षित सीमा से बाहर थी।
+         fact-check: PASS
+    [kn] ಕಳೆದ 45 ಸೆಕೆಂಡುಗಳಿಂದ ಗಾಳಿಯ ಹರಿವು (ಏರ್‌ಫ್ಲೋ) ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಕಡಿಮೆಯಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 10.5 g/s. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 12.6-20.3 g/s. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಎಂಜಿನ್ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಗಾಳಿಯನ್ನು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ವ್ಯವಸ್ಥೆ ಹಿಂದೆ ನೋಡದ ಕಾರುಗಳಲ್ಲಿ, ಸಾಮಾನ್ಯ ರೀಡಿಂಗ್‌ಗಳು ಸರಾಸರಿ ಸುಮಾರು 10 ರಲ್ಲಿ 8 ಬಾರಿ ಇಂತಹ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು. ಆ ಸಮಯದಲ್ಲಿ ಇನ್ನೊಂದು ರೀಡಿಂಗ್ (ಎಂಜಿನ್ ಲೋಡ್) ಕೂಡ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯಿಂದ ಹೊರಗಿತ್ತು.
+         fact-check: PASS
+  [recovered] evidence: {"reading": "maf", "value": 13.22, "low": 13.04, "high": 21.788}
+    [en] Airflow is back within its expected range. Measured: 13.2 g/s. Expected range: 13-21.8 g/s.
+         fact-check: PASS
+    [hi] हवा का प्रवाह (एयरफ़्लो) फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: 13.2 g/s। अपेक्षित सीमा: 13-21.8 g/s।
+         fact-check: PASS
+    [kn] ಗಾಳಿಯ ಹರಿವು (ಏರ್‌ಫ್ಲೋ) ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: 13.2 g/s. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 13-21.8 g/s.
+         fact-check: PASS
+
+=== largest deviation overall: fold 3, car 37, 75 km/h at alert, episode 63 s, largest deviation 70.5
+  [alert] evidence: {"reading": "tPos", "value": 23.92, "low": 17.249, "high": 20.692, "duration_s": 45, "cov_k": 8, "cov_n": 10, "speed_kmh": 75.0, "others": [{"reading": "eLoad", "inside": false}], "why": "others_out", "why_other": "eLoad"}
+    [en] Throttle position has stayed above its expected range for 45 s. Measured: 23.9 %. Expected range for normal driving: 17.2-20.7 %. The cause is not known. If this continues, get a diagnostic check. What this reading shows: how far the throttle valve is open. On cars the system had not seen before, normal readings fell inside ranges like this about 8 in 10 times on average. At that moment, another reading (Engine load) was also outside its expected range.
+         fact-check: PASS
+    [hi] थ्रॉटल की स्थिति पिछले 45 सेकंड से अपनी अपेक्षित सीमा से ऊपर है। मापा गया: 23.9 %। सामान्य ड्राइविंग के लिए अपेक्षित सीमा: 17.2-20.7 %। कारण ज्ञात नहीं है। यदि यह जारी रहे, तो डायग्नोस्टिक जाँच करवाएँ। यह रीडिंग क्या बताती है: थ्रॉटल वाल्व कितना खुला है। जिन कारों को सिस्टम ने पहले नहीं देखा था, उन पर सामान्य रीडिंग औसतन लगभग 10 में से 8 बार ऐसी सीमा के अंदर रहीं। उस समय एक और रीडिंग (इंजन लोड) भी अपनी अपेक्षित सीमा से बाहर थी।
+         fact-check: PASS
+    [kn] ಕಳೆದ 45 ಸೆಕೆಂಡುಗಳಿಂದ ಥ್ರಾಟಲ್ ಸ್ಥಾನ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಳೆದ ಮೌಲ್ಯ: 23.9 %. ಸಾಮಾನ್ಯ ಚಾಲನೆಗೆ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 17.2-20.7 %. ಕಾರಣ ತಿಳಿದಿಲ್ಲ. ಇದು ಮುಂದುವರಿದರೆ, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ತಪಾಸಣೆ ಮಾಡಿಸಿ. ಈ ರೀಡಿಂಗ್ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ: ಥ್ರಾಟಲ್ ಕವಾಟ ಎಷ್ಟು ತೆರೆದಿದೆ. ವ್ಯವಸ್ಥೆ ಹಿಂದೆ ನೋಡದ ಕಾರುಗಳಲ್ಲಿ, ಸಾಮಾನ್ಯ ರೀಡಿಂಗ್‌ಗಳು ಸರಾಸರಿ ಸುಮಾರು 10 ರಲ್ಲಿ 8 ಬಾರಿ ಇಂತಹ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದ್ದವು. ಆ ಸಮಯದಲ್ಲಿ ಇನ್ನೊಂದು ರೀಡಿಂಗ್ (ಎಂಜಿನ್ ಲೋಡ್) ಕೂಡ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯಿಂದ ಹೊರಗಿತ್ತು.
+         fact-check: PASS
+  [recovered] evidence: {"reading": "tPos", "value": 17.25, "low": 15.964, "high": 23.049}
+    [en] Throttle position is back within its expected range. Measured: 17.2 %. Expected range: 16-23 %.
+         fact-check: PASS
+    [hi] थ्रॉटल की स्थिति फिर से अपनी अपेक्षित सीमा के अंदर है। मापा गया: 17.2 %। अपेक्षित सीमा: 16-23 %।
+         fact-check: PASS
+    [kn] ಥ್ರಾಟಲ್ ಸ್ಥಾನ ಮತ್ತೆ ತನ್ನ ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿಯೊಳಗೆ ಇದೆ. ಅಳೆದ ಮೌಲ್ಯ: 17.2 %. ನಿರೀಕ್ಷಿತ ವ್ಯಾಪ್ತಿ: 16-23 %.
+         fact-check: PASS
+

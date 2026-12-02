@@ -1,0 +1,17 @@
+NIRIKSHA SCALING CHECK (frozen step 3): pooled vs per-car warm-up scaling on unseen cars
+Fold-0 training cars only, leave-one-car-out. CNN as pilot, W=30 s, epochs=3, seed=0, device=mps, stride=1.
+Per-car warm-up: first 30 min of each car; held-out warm-up never scored.
+
+target  held-out car  pooled MAE  per-car MAE   change
+ eLoad             2      17.867       11.711   -34.5%
+ eLoad             4      15.516       13.464   -13.2%
+ eLoad            13      20.219       19.317    -4.5%
+ eLoad            37      18.983       15.804   -16.7%
+ eLoad            47      18.623       17.013    -8.6%
+ eLoad            53      20.701       14.962   -27.7%
+  tPos             4       7.299        3.312   -54.6%
+  tPos            37       9.285        2.368   -74.5%
+  tPos            53      10.099        6.744   -33.2%
+
+Mean change -29.7%; per-car better in 9 of 9 cases.
+Decision (rule fixed before running: mean < -5% AND majority better): ADOPT per-car warm-up scaling.

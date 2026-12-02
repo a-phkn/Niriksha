@@ -1,0 +1,29 @@
+NIRIKSHA PILOT (Phase 1, step 2) - fold 0 training cars [2, 4, 13, 37, 47, 53]
+Environment: {"python": "3.11.17", "platform": "macOS-26.5.2-arm64-arm-64bit", "numpy": "2.4.6", "train_stride": 1, "torch": "2.7.1"}
+Train: first 80% of each car's segments; validation: last 20% (time order). Fold-0 test cars untouched.
+One seed; CNN trained on every window (stride 1); ridge strength chosen on the last 20% of each training car (validation used only for scoring).
+Validation sets differ slightly by window (a window must fit inside a segment).
+
+Median-prediction error on validation (MAE, raw units; scaled = MAE / training SD)
+
+target   W    ridge      cnn  cnn vs ridge  cnn scaled  cnn raw 5-95 cov
+ eLoad  10   17.409   13.225          -24%       0.497             0.860
+ eLoad  30   17.450   12.992          -26%       0.488             0.899
+ eLoad  60   17.477   13.068          -25%       0.491             0.864
+   maf  10    2.118    1.374          -35%       0.185             0.891
+   maf  30    2.115    1.358          -36%       0.183             0.869
+   maf  60    2.093    1.424          -32%       0.192             0.910
+  tPos  10    6.039    3.278          -46%       0.207             0.899
+  tPos  30    6.089    3.358          -45%       0.212             0.909
+  tPos  60    6.081    3.354          -45%       0.212             0.924
+
+By speed regime, W=10 (MAE ridge -> cnn, change)
+   eLoad: stopped 12.07->9.57 (-21%); crawl 15.14->12.16 (-20%); moderate 17.00->12.95 (-24%); higher 23.41->17.05 (-27%)
+     maf: stopped 1.73->0.36 (-79%); crawl 1.39->0.67 (-52%); moderate 1.72->1.17 (-32%); higher 4.18->3.16 (-24%)
+    tPos: stopped 3.14->0.24 (-93%); crawl 5.09->1.18 (-77%); moderate 6.28->3.81 (-39%); higher 8.39->5.19 (-38%)
+
+Window choice: mean scaled CNN error W10=0.296, W30=0.294, W60=0.298 -> W=30 s selected by the stated rule (lowest mean scaled error; one seed, so near-ties are not meaningful)
+CNN seconds per epoch (~533746 windows): eLoad W10 [265.7, 265.1, 266.8], eLoad W60 [252.3, 255.5, 253.8], maf W10 [227.0, 223.3, 218.6], maf W60 [135.0, 137.7, 146.5], tPos W10 [130.2, 126.1, 133.0], tPos W60 [121.4, 120.9, 121.3]
+
+Load-airflow link (Pearson r, load vs airflow / airflow per rpm): car 4: 0.83 / 0.82; car 13: 0.30 / 0.35; car 47: 0.27 / 0.31; car 53: 0.14 / 0.21
+Car 53 throttle zeros (share of seconds with throttle 0; share of those with load 0): stopped 0.99 / 0.00; crawl 0.79 / 0.01; moderate 0.35 / 0.26; higher 0.27 / 0.67

@@ -1,0 +1,30 @@
+{
+ "model": "ridge",
+ "target": "maf",
+ "window": 30,
+ "n_val": 115591,
+ "mae": 2.11519757878179,
+ "mae_scaled": 0.2848413558176932,
+ "seconds": 0.3,
+ "by_regime_mae": {
+  "stopped": 1.7419234368788474,
+  "crawl": 1.3909128499595793,
+  "moderate": 1.7078277084390685,
+  "higher": 4.158318349229697
+ },
+ "by_regime_n": {
+  "stopped": 12403,
+  "crawl": 10929,
+  "moderate": 71839,
+  "higher": 20388
+ },
+ "lambda": 100.0,
+ "lags": [
+  0,
+  1,
+  2,
+  4,
+  8,
+  16
+ ]
+}

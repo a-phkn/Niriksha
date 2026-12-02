@@ -1,0 +1,686 @@
+{
+ "all_sensors": {
+  "cooler": {
+   "grades": [
+    3,
+    20,
+    100
+   ],
+   "set": "13 windows",
+   "k": 5,
+   "cv": [
+    [
+     "13 windows",
+     5,
+     1.0
+    ],
+    [
+     "13 windows",
+     10,
+     1.0
+    ],
+    [
+     "13 windows",
+     20,
+     1.0
+    ],
+    [
+     "13 windows",
+     50,
+     1.0
+    ],
+    [
+     "13 windows",
+     100,
+     1.0
+    ],
+    [
+     "13 windows",
+     null,
+     0.9921752787523896
+    ],
+    [
+     "whole cycle",
+     5,
+     1.0
+    ],
+    [
+     "whole cycle",
+     10,
+     1.0
+    ],
+    [
+     "whole cycle",
+     20,
+     1.0
+    ],
+    [
+     "whole cycle",
+     50,
+     1.0
+    ],
+    [
+     "whole cycle",
+     null,
+     1.0
+    ]
+   ],
+   "dev_macro_f1": 1.0,
+   "dev_ci95": [
+    1.0,
+    1.0
+   ],
+   "confusion": [
+    [
+     90,
+     0,
+     0
+    ],
+    [
+     0,
+     110,
+     0
+    ],
+    [
+     0,
+     0,
+     90
+    ]
+   ]
+  },
+  "valve": {
+   "grades": [
+    73,
+    80,
+    90,
+    100
+   ],
+   "set": "13 windows",
+   "k": 5,
+   "cv": [
+    [
+     "13 windows",
+     5,
+     1.0
+    ],
+    [
+     "13 windows",
+     10,
+     1.0
+    ],
+    [
+     "13 windows",
+     20,
+     1.0
+    ],
+    [
+     "13 windows",
+     50,
+     1.0
+    ],
+    [
+     "13 windows",
+     100,
+     1.0
+    ],
+    [
+     "13 windows",
+     null,
+     0.9907850733360541
+    ],
+    [
+     "whole cycle",
+     5,
+     0.28856269720454647
+    ],
+    [
+     "whole cycle",
+     10,
+     0.6881084279688089
+    ],
+    [
+     "whole cycle",
+     20,
+     0.841695092627049
+    ],
+    [
+     "whole cycle",
+     50,
+     1.0
+    ],
+    [
+     "whole cycle",
+     null,
+     0.9988419833666702
+    ]
+   ],
+   "dev_macro_f1": 1.0,
+   "dev_ci95": [
+    1.0,
+    1.0
+   ],
+   "confusion": [
+    [
+     90,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     90,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     50,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     60
+    ]
+   ]
+  },
+  "pump": {
+   "grades": [
+    0,
+    1,
+    2
+   ],
+   "set": "whole cycle",
+   "k": 50,
+   "cv": [
+    [
+     "13 windows",
+     5,
+     0.7070817297634876
+    ],
+    [
+     "13 windows",
+     10,
+     0.819403308351108
+    ],
+    [
+     "13 windows",
+     20,
+     0.9935483821713269
+    ],
+    [
+     "13 windows",
+     50,
+     0.9957712943076535
+    ],
+    [
+     "13 windows",
+     100,
+     0.9933420737335006
+    ],
+    [
+     "13 windows",
+     null,
+     0.9604961409930219
+    ],
+    [
+     "whole cycle",
+     5,
+     0.5360467950334702
+    ],
+    [
+     "whole cycle",
+     10,
+     0.7502499712555544
+    ],
+    [
+     "whole cycle",
+     20,
+     0.9892517829034728
+    ],
+    [
+     "whole cycle",
+     50,
+     0.998697338425556
+    ],
+    [
+     "whole cycle",
+     null,
+     0.998697338425556
+    ]
+   ],
+   "dev_macro_f1": 0.9885029153321837,
+   "dev_ci95": [
+    0.9512987012987013,
+    1.0
+   ],
+   "confusion": [
+    [
+     80,
+     0,
+     0
+    ],
+    [
+     0,
+     60,
+     0
+    ],
+    [
+     0,
+     3,
+     147
+    ]
+   ]
+  },
+  "accumulator": {
+   "grades": [
+    90,
+    100,
+    115,
+    130
+   ],
+   "set": "13 windows",
+   "k": 100,
+   "cv": [
+    [
+     "13 windows",
+     5,
+     0.620981053189569
+    ],
+    [
+     "13 windows",
+     10,
+     0.674752744820218
+    ],
+    [
+     "13 windows",
+     20,
+     0.764316352972011
+    ],
+    [
+     "13 windows",
+     50,
+     0.9504507698652634
+    ],
+    [
+     "13 windows",
+     100,
+     0.9726791225936783
+    ],
+    [
+     "13 windows",
+     null,
+     0.8300745429902907
+    ],
+    [
+     "whole cycle",
+     5,
+     0.33780324257211414
+    ],
+    [
+     "whole cycle",
+     10,
+     0.38393075448910446
+    ],
+    [
+     "whole cycle",
+     20,
+     0.5551122144027082
+    ],
+    [
+     "whole cycle",
+     50,
+     0.8465968281884828
+    ],
+    [
+     "whole cycle",
+     null,
+     0.929510108200169
+    ]
+   ],
+   "dev_macro_f1": 0.9667393159561785,
+   "dev_ci95": [
+    0.9072154438537391,
+    0.9959524254312224
+   ],
+   "confusion": [
+    [
+     70,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     48,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     79,
+     0
+    ],
+    [
+     0,
+     0,
+     7,
+     83
+    ]
+   ]
+  }
+ },
+ "single_sensor": {
+  "PS1": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 20
+   },
+   "pump": {
+    "dev_macro_f1": 0.7680964789807062,
+    "set": "13 windows",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.9461424777362467,
+    "set": "13 windows",
+    "k": 50
+   }
+  },
+  "PS2": {
+   "cooler": {
+    "dev_macro_f1": 0.993251678644937,
+    "set": "13 windows",
+    "k": 10
+   },
+   "valve": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "pump": {
+    "dev_macro_f1": 0.47908288507830843,
+    "set": "13 windows",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.6964427812772822,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "PS3": {
+   "cooler": {
+    "dev_macro_f1": 0.9898659775531403,
+    "set": "13 windows",
+    "k": null
+   },
+   "valve": {
+    "dev_macro_f1": 0.997222136485694,
+    "set": "13 windows",
+    "k": 20
+   },
+   "pump": {
+    "dev_macro_f1": 0.5852686350582563,
+    "set": "13 windows",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.696203162332554,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "PS4": {
+   "cooler": {
+    "dev_macro_f1": 0.7236668951889341,
+    "set": "whole cycle",
+    "k": null
+   },
+   "valve": {
+    "dev_macro_f1": 0.1264502404735479,
+    "set": "13 windows",
+    "k": 10
+   },
+   "pump": {
+    "dev_macro_f1": 0.21658746658746655,
+    "set": "13 windows",
+    "k": 5
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.2451743613533287,
+    "set": "whole cycle",
+    "k": null
+   }
+  },
+  "PS5": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.13849470255193375,
+    "set": "13 windows",
+    "k": 5
+   },
+   "pump": {
+    "dev_macro_f1": 0.46204923003011417,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.3820691222814324,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "PS6": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.20626477805411886,
+    "set": "13 windows",
+    "k": null
+   },
+   "pump": {
+    "dev_macro_f1": 0.4115575282587405,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.33301108210293473,
+    "set": "13 windows",
+    "k": 50
+   }
+  },
+  "EPS1": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 10
+   },
+   "valve": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 10
+   },
+   "pump": {
+    "dev_macro_f1": 0.9006772956125629,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.8129501651525594,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "FS1": {
+   "cooler": {
+    "dev_macro_f1": 0.9925916779849363,
+    "set": "13 windows",
+    "k": 50
+   },
+   "valve": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 50
+   },
+   "pump": {
+    "dev_macro_f1": 0.9788438111081725,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.85734556024159,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "FS2": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.20158064231982098,
+    "set": "13 windows",
+    "k": null
+   },
+   "pump": {
+    "dev_macro_f1": 0.36378466622395095,
+    "set": "13 windows",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.3099788724415477,
+    "set": "13 windows",
+    "k": 50
+   }
+  },
+  "TS1": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.2653460434903636,
+    "set": "13 windows",
+    "k": null
+   },
+   "pump": {
+    "dev_macro_f1": 0.4286761723700887,
+    "set": "13 windows",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.36887795412505603,
+    "set": "13 windows",
+    "k": 20
+   }
+  },
+  "TS2": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.2777345924530854,
+    "set": "13 windows",
+    "k": 50
+   },
+   "pump": {
+    "dev_macro_f1": 0.41547706793546246,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.3027032552699333,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "TS3": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.2949494107565165,
+    "set": "13 windows",
+    "k": 20
+   },
+   "pump": {
+    "dev_macro_f1": 0.40731538992408556,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.2670589198399352,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "TS4": {
+   "cooler": {
+    "dev_macro_f1": 1.0,
+    "set": "13 windows",
+    "k": 5
+   },
+   "valve": {
+    "dev_macro_f1": 0.1714982834590189,
+    "set": "whole cycle",
+    "k": null
+   },
+   "pump": {
+    "dev_macro_f1": 0.35346619310707705,
+    "set": "whole cycle",
+    "k": null
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.2498124022096625,
+    "set": "13 windows",
+    "k": null
+   }
+  },
+  "VS1": {
+   "cooler": {
+    "dev_macro_f1": 0.9831087802435324,
+    "set": "13 windows",
+    "k": 50
+   },
+   "valve": {
+    "dev_macro_f1": 0.1554343951315153,
+    "set": "13 windows",
+    "k": 10
+   },
+   "pump": {
+    "dev_macro_f1": 0.4110704967360668,
+    "set": "13 windows",
+    "k": 50
+   },
+   "accumulator": {
+    "dev_macro_f1": 0.2772895642921813,
+    "set": "13 windows",
+    "k": 50
+   }
+  }
+ }
+}

@@ -1,0 +1,94 @@
+NIRIKSHA PHASE 2: INJECTED SENSOR FAULTS (test cars only; plan in team brief, 19 Nov 2026)
+fault length 120 s in unbroken stretches >= 180 s, <= 20 per car per reading, seed 0; alert = 45 s outside the pooled CQR range; caught share = mean over seeds
+
+===== Engine load: 12 test cars
+  low 5%    | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  low 10%   | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  low 20%   | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.1%, delay  45.0 s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  high 5%   | masked CNN: caught   0.1%, delay  45.0 s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  high 10%  | masked CNN: caught   0.4%, delay  56.0 s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  high 20%  | masked CNN: caught   0.8%, delay  56.0 s | masked GRU: caught   0.6%, delay  54.2 s | XGBoost: caught   0.4%, delay  45.0 s | linear quantile: caught   0.0%, delay   nan s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+  stuck     | masked CNN: caught   7.6%, delay  80.6 s | masked GRU: caught   7.6%, delay  80.2 s | XGBoost: caught   5.6%, delay  76.2 s | linear quantile: caught   9.2%, delay  57.7 s | per car: 19.9 faults scored, 0.1 dropped (CNN)
+
+===== Throttle: 7 test cars
+  low 5%    | masked CNN: caught   0.7%, delay  68.3 s | masked GRU: caught   0.7%, delay  82.0 s | XGBoost: caught   0.7%, delay  65.0 s | linear quantile: caught   0.7%, delay  77.0 s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  low 10%   | masked CNN: caught   1.4%, delay  92.0 s | masked GRU: caught   1.7%, delay  81.2 s | XGBoost: caught   2.9%, delay  84.8 s | linear quantile: caught   1.4%, delay  92.5 s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  low 20%   | masked CNN: caught  12.7%, delay  66.8 s | masked GRU: caught  11.9%, delay  74.9 s | XGBoost: caught  12.1%, delay  72.1 s | linear quantile: caught   9.0%, delay  84.2 s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  high 5%   | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.2%, delay  55.0 s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  high 10%  | masked CNN: caught   0.2%, delay  55.0 s | masked GRU: caught   0.2%, delay  54.0 s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  high 20%  | masked CNN: caught   3.8%, delay  58.8 s | masked GRU: caught   3.3%, delay  58.7 s | XGBoost: caught   3.6%, delay  62.3 s | linear quantile: caught   0.5%, delay  50.5 s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+  stuck     | masked CNN: caught  11.5%, delay  69.9 s | masked GRU: caught  11.4%, delay  69.7 s | XGBoost: caught  14.3%, delay  67.3 s | linear quantile: caught   9.0%, delay  62.2 s | per car: 20.0 faults scored, 0.0 dropped (CNN)
+
+===== Airflow: 8 test cars
+  low 5%    | masked CNN: caught   0.6%, delay  69.5 s | masked GRU: caught   1.3%, delay  53.0 s | XGBoost: caught   2.4%, delay 103.0 s | linear quantile: caught   0.0%, delay   nan s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  low 10%   | masked CNN: caught   1.1%, delay  68.2 s | masked GRU: caught   2.4%, delay  54.2 s | XGBoost: caught   4.8%, delay  54.0 s | linear quantile: caught   0.2%, delay  63.0 s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  low 20%   | masked CNN: caught   6.0%, delay  60.0 s | masked GRU: caught   6.6%, delay  59.1 s | XGBoost: caught   6.6%, delay  45.5 s | linear quantile: caught   0.4%, delay  63.0 s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  high 5%   | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  high 10%  | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  high 20%  | masked CNN: caught   0.0%, delay   nan s | masked GRU: caught   0.0%, delay   nan s | XGBoost: caught   0.0%, delay   nan s | linear quantile: caught   0.0%, delay   nan s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+  stuck     | masked CNN: caught   9.2%, delay  68.6 s | masked GRU: caught   9.2%, delay  69.9 s | XGBoost: caught   8.7%, delay  71.8 s | linear quantile: caught   8.4%, delay  88.0 s | per car: 19.2 faults scored, 0.8 dropped (CNN)
+
+Masked CNN vs each model, share caught per car (Wilcoxon signed-rank; Holm over all comparisons below)
+  Engine load low 5%    vs masked GRU     : CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 5%    vs XGBoost        : CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 5%    vs linear quantile: CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 10%   vs masked GRU     : CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 10%   vs XGBoost        : CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 10%   vs linear quantile: CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 20%   vs masked GRU     : CNN higher on 0/12 cars, lower on 1; p = 1.000, Holm p = 1.000
+  Engine load low 20%   vs XGBoost        : CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load low 20%   vs linear quantile: CNN higher on 0/12 cars, lower on 0; p = nan, Holm p = nan
+  Engine load high 5%   vs masked GRU     : CNN higher on 1/12 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Engine load high 5%   vs XGBoost        : CNN higher on 1/12 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Engine load high 5%   vs linear quantile: CNN higher on 1/12 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Engine load high 10%  vs masked GRU     : CNN higher on 3/12 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Engine load high 10%  vs XGBoost        : CNN higher on 3/12 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Engine load high 10%  vs linear quantile: CNN higher on 3/12 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Engine load high 20%  vs masked GRU     : CNN higher on 2/12 cars, lower on 1; p = 0.500, Holm p = 1.000
+  Engine load high 20%  vs XGBoost        : CNN higher on 3/12 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Engine load high 20%  vs linear quantile: CNN higher on 3/12 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Engine load stuck     vs masked GRU     : CNN higher on 3/12 cars, lower on 5; p = 0.883, Holm p = 1.000
+  Engine load stuck     vs XGBoost        : CNN higher on 5/12 cars, lower on 2; p = 0.219, Holm p = 1.000
+  Engine load stuck     vs linear quantile: CNN higher on 5/12 cars, lower on 4; p = 0.758, Holm p = 1.000
+  Throttle    low 5%    vs masked GRU     : CNN higher on 0/7 cars, lower on 1; p = 1.000, Holm p = 1.000
+  Throttle    low 5%    vs XGBoost        : CNN higher on 0/7 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Throttle    low 5%    vs linear quantile: CNN higher on 0/7 cars, lower on 0; p = nan, Holm p = nan
+  Throttle    low 10%   vs masked GRU     : CNN higher on 1/7 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Throttle    low 10%   vs XGBoost        : CNN higher on 0/7 cars, lower on 1; p = 1.000, Holm p = 1.000
+  Throttle    low 10%   vs linear quantile: CNN higher on 0/7 cars, lower on 0; p = nan, Holm p = nan
+  Throttle    low 20%   vs masked GRU     : CNN higher on 3/7 cars, lower on 2; p = 0.438, Holm p = 1.000
+  Throttle    low 20%   vs XGBoost        : CNN higher on 1/7 cars, lower on 2; p = 1.000, Holm p = 1.000
+  Throttle    low 20%   vs linear quantile: CNN higher on 3/7 cars, lower on 2; p = 0.625, Holm p = 1.000
+  Throttle    high 5%   vs masked GRU     : CNN higher on 0/7 cars, lower on 1; p = 1.000, Holm p = 1.000
+  Throttle    high 5%   vs XGBoost        : CNN higher on 0/7 cars, lower on 0; p = nan, Holm p = nan
+  Throttle    high 5%   vs linear quantile: CNN higher on 0/7 cars, lower on 0; p = nan, Holm p = nan
+  Throttle    high 10%  vs masked GRU     : CNN higher on 0/7 cars, lower on 0; p = nan, Holm p = nan
+  Throttle    high 10%  vs XGBoost        : CNN higher on 1/7 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Throttle    high 10%  vs linear quantile: CNN higher on 1/7 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Throttle    high 20%  vs masked GRU     : CNN higher on 2/7 cars, lower on 0; p = 0.500, Holm p = 1.000
+  Throttle    high 20%  vs XGBoost        : CNN higher on 1/7 cars, lower on 1; p = 0.750, Holm p = 1.000
+  Throttle    high 20%  vs linear quantile: CNN higher on 3/7 cars, lower on 0; p = 0.250, Holm p = 1.000
+  Throttle    stuck     vs masked GRU     : CNN higher on 3/7 cars, lower on 3; p = 0.938, Holm p = 1.000
+  Throttle    stuck     vs XGBoost        : CNN higher on 2/7 cars, lower on 3; p = 0.781, Holm p = 1.000
+  Throttle    stuck     vs linear quantile: CNN higher on 3/7 cars, lower on 1; p = 0.625, Holm p = 1.000
+  Airflow     low 5%    vs masked GRU     : CNN higher on 0/8 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Airflow     low 5%    vs XGBoost        : CNN higher on 0/8 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Airflow     low 5%    vs linear quantile: CNN higher on 1/8 cars, lower on 0; p = 1.000, Holm p = 1.000
+  Airflow     low 10%   vs masked GRU     : CNN higher on 0/8 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Airflow     low 10%   vs XGBoost        : CNN higher on 0/8 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Airflow     low 10%   vs linear quantile: CNN higher on 2/8 cars, lower on 0; p = 0.500, Holm p = 1.000
+  Airflow     low 20%   vs masked GRU     : CNN higher on 0/8 cars, lower on 2; p = 0.500, Holm p = 1.000
+  Airflow     low 20%   vs XGBoost        : CNN higher on 1/8 cars, lower on 1; p = 1.000, Holm p = 1.000
+  Airflow     low 20%   vs linear quantile: CNN higher on 2/8 cars, lower on 0; p = 0.500, Holm p = 1.000
+  Airflow     high 5%   vs masked GRU     : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 5%   vs XGBoost        : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 5%   vs linear quantile: CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 10%  vs masked GRU     : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 10%  vs XGBoost        : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 10%  vs linear quantile: CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 20%  vs masked GRU     : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 20%  vs XGBoost        : CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     high 20%  vs linear quantile: CNN higher on 0/8 cars, lower on 0; p = nan, Holm p = nan
+  Airflow     stuck     vs masked GRU     : CNN higher on 3/8 cars, lower on 3; p = 0.844, Holm p = 1.000
+  Airflow     stuck     vs XGBoost        : CNN higher on 2/8 cars, lower on 5; p = 0.938, Holm p = 1.000
+  Airflow     stuck     vs linear quantile: CNN higher on 4/8 cars, lower on 3; p = 0.812, Holm p = 1.000

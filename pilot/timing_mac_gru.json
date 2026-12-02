@@ -1,0 +1,33 @@
+{
+ "label": "mac_gru",
+ "platform": "macOS-26.5.2-arm64-arm-64bit",
+ "torch": "2.7.1",
+ "cpu_count": 8,
+ "train_windows": 488086,
+ "results": [
+  {
+   "model": "gru",
+   "device": "cpu",
+   "threads": 2,
+   "seconds": 3.16,
+   "windows_per_s": 32431,
+   "est_epoch_s": 15.1
+  },
+  {
+   "model": "gru",
+   "device": "cpu",
+   "threads": 4,
+   "seconds": 3.45,
+   "windows_per_s": 29712,
+   "est_epoch_s": 16.4
+  },
+  {
+   "model": "gru",
+   "device": "mps",
+   "threads": 4,
+   "seconds": 9.11,
+   "windows_per_s": 11242,
+   "est_epoch_s": 43.4
+  }
+ ]
+}

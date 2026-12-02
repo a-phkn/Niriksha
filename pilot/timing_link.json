@@ -1,0 +1,30 @@
+{
+ "label": "link",
+ "platform": "Linux-6.8.0-138-generic-aarch64-with-glibc2.35",
+ "torch": "2.7.1+cpu",
+ "cpu_count": 4,
+ "train_windows": 488086,
+ "results": [
+  {
+   "device": "cpu",
+   "threads": 4,
+   "seconds": 8.31,
+   "windows_per_s": 12327,
+   "est_epoch_s": 39.6
+  },
+  {
+   "device": "cpu",
+   "threads": 4,
+   "seconds": 8.11,
+   "windows_per_s": 12626,
+   "est_epoch_s": 38.7
+  },
+  {
+   "device": "cpu",
+   "threads": 2,
+   "seconds": 10.9,
+   "windows_per_s": 9393,
+   "est_epoch_s": 52.0
+  }
+ ]
+}

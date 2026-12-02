@@ -1,0 +1,17 @@
+{
+ "label": "linktest_gru",
+ "platform": "Linux-6.8.0-138-generic-aarch64-with-glibc2.35",
+ "torch": "2.7.1+cpu",
+ "cpu_count": 4,
+ "train_windows": 488086,
+ "results": [
+  {
+   "model": "gru",
+   "device": "cpu",
+   "threads": 2,
+   "seconds": 0.63,
+   "windows_per_s": 16223,
+   "est_epoch_s": 30.1
+  }
+ ]
+}

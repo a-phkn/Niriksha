@@ -1,0 +1,91 @@
+LEVIN OBD DATA AUDIT v2 - read-only, 26 Oct 2026. Script: audit/levin_audit.py
+All counts are results UNDER THESE FILTERING RULES, not fixed properties of the dataset.
+Core: rpm, eLoad, tPos, OBD speed valid and rpm >= 300. Usable = continuous valid 1-s stretches >= 120 s.
+R1 = drop rows exactly repeating the previous second (main rule). R2 = drop only identical runs >= 10 s (sensitivity).
+
+ car  rows_h usable_R1_h usable_R2_h airflow_h engine_off% midtrip_codes midtrip_empty frozen_runs>=10s gps_moving_in_frozen
+   1    32.6        14.0        15.1       0.0         44%             0             0                2                   0%
+   2    29.6        17.6        20.5       0.0         19%             0             0                1                   0%
+   4   269.2         6.8        12.3     231.2          2%            55             0             4046                  76%
+   5    23.7         0.0         0.0       0.0          0%             0             0                0                  n/a
+   8    13.6         0.0         0.0       0.0          0%             0             0                0                  n/a
+  11    11.8         6.7         7.1       9.1         23%             0             0                0                  n/a
+  12    48.5        33.7        34.7      42.3         12%             0             0                0                  n/a
+  13    44.7        25.1        29.4      38.1         15%             0             0                1                   0%
+  15   179.4         0.0         0.0       0.0          0%             0             0                0                  n/a
+  16    65.1         0.0         0.0       0.0          0%             0             0                0                  n/a
+  19    16.0         0.0         0.0       0.0          0%             0             0                0                  n/a
+  20     3.7         0.0         0.0       0.0          0%             0             0                0                  n/a
+  22    44.5         0.0         0.0       0.0          0%             0             0                0                  n/a
+  23   152.1         0.1         0.1     114.6          9%             0             0              758                  94%
+  24    11.1         0.0         0.0       0.0          0%             0             0                0                  n/a
+  28    44.1         0.0         0.0       0.0          0%             0             0                0                  n/a
+  34     3.8         0.0         0.0       0.0          0%             0             0                0                  n/a
+  35    20.2        13.0        13.4       0.0          7%            30             0               46                 100%
+  36     3.3         0.0         0.0       0.0          0%             0             0                0                  n/a
+  37    89.9        14.5        14.8       0.0         19%            57             0              247                  33%
+  38     5.8         0.1         0.1       0.7         32%             2             0                0                  n/a
+  43   134.2        38.0        44.2      57.0         12%             0             0                0                  n/a
+  44     6.2         0.0         0.0       0.0          0%             0             0                0                  n/a
+  45   160.1        81.9        95.8     121.7         24%             0             0                1                   0%
+  46   260.9         3.1         3.2      49.2          1%            16             0              812                  89%
+  47    24.3        13.1        17.2      19.9         18%             0             0                0                  n/a
+  50    19.4         0.0         0.0       0.0          0%             0             0                0                  n/a
+  51    68.5         0.0         0.0       0.0          0%             2             0                2                 100%
+  53   217.8       119.5       136.4     168.6         17%          1071             0                0                  n/a
+
+Cars with >= 5 usable hours: R1 12 cars, 383.9 h; R2 12 cars, 440.9 h (same 12 cars: 1,2,4,11,12,13,35,37,43,45,47,53)
+
+FINDINGS
+1. No usable engine readings: cars 16, 22, 24, 50 (always 255 'no response'); speed only: 5, 8, 15, 19, 20, 28, 34, 36, 44, 51;
+   too little after filtering: 23, 38, 46.
+2. Mid-trip dropouts of empty fields: NONE in any car. Empty fields occur only at trip start (logger start-up), e.g. 305 trip starts in car 43.
+   Invalid stretches at trip end are engine-off rows (e.g. 706 trips in car 45). This corrects our earlier statement that readings drop out mid-trip.
+3. Mid-trip out-of-range glitches exist but are 1 second long (median): 1,071 in car 53, 55-57 in cars 4 and 37, 30 in car 35.
+4. Mid-trip engine-off stretches (rpm < 300 inside a trip; median 4-110 s) occur in all cars, e.g. stops in traffic.
+5. Suspected frozen logger: in cars 4, 23, 46 and 35, GPS speed kept changing in 76-100% of OBD runs frozen for >= 10 s
+   (car 37: 33%). This independently supports treating long identical runs as logger freezes, not real readings.
+   Good cars have 0-2 such runs.
+6. Sensitivity: the frozen rule changes usable hours (384 h under R1 vs 441 h under R2) but not the list of eligible cars (12 under both).
+   R1 stays the main rule (conservative); R2 is reported as sensitivity.
+7. Timestamps: 98.3-99.3% of in-trip steps are exactly 1 s; about 0.7% duplicates; 0.6-1.1% gaps of 2-5 s; about 0.01% gaps over 5 s;
+   1 out-of-order step each in cars 12 and 23. No timezone recorded.
+8. Signal availability by car (verified): airflow in 8 usable cars (4,11,12,13,43,45,47,53); manifold-pressure block in 5 (2,43,45,47,53).
+9. From audit v1 (unchanged): GPS speed ~1.8x lower than OBD speed (suspected knots, unconfirmed); coolant medians 68-84 C;
+   no real trouble codes (dtc = 255 only with 'no response').
+
+IMPLICATIONS
+- The single masked model is justified by cars reporting DIFFERENT SETS of readings (verified), not by mid-trip dropouts (not found).
+- Short out-of-range glitches and engine-off stretches must be masked or skipped; they are not sensor faults.
+- Car-wise split stays tight: 12 cars, cars 53 and 45 hold over half the usable hours.
+
+INPUT FILE HASHES (SHA-256)
+8210476ec5d361626754f23d5a2e3e2fb860ac789c66b564cd1721a00d5fce4a  1.csv
+7b59701e94c3f7f1d81f767bfc711b7ceb43caf458520e736f11f6440466e9d0  11.csv
+01782e4aae0fedf11891c213ad198f560411353d56e62226dc50cd60b0c19937  12.csv
+9dc36eccc65e988753a40f3bfc147d055bcfac9b841916f8ce5765850129a8d8  13.csv
+97237b3fbb9f172f927fbf923d3b9af9e00568ce25d6b912162abb3478ddaf6b  15.csv
+d7a3557ed838d97758eae825def8ee3d6fabc804f58d14742673faff801c67c4  16.csv
+2cec88c766491664fdd15be2b36a22e03311470101e04a2344299438899b13b1  19.csv
+e511bef3932e7f351472c57f6db92008621cde795ee370b91402717ac45d12f8  2.csv
+ec8ffbe96b3bf8c1ed4890670f83e2fde10044da5b412d41a3af603079f1abbb  20.csv
+604ddb5bf3736cf9183d20bdf8c283ea08b1c78578e5dc028f3698971dc02938  22.csv
+65828f6613559dd37ead9e13883a2c8f39974779117b1e002a9b32e2da77d83e  23.csv
+9b3e0407a8e7659708ed814b2dbc1a0c0b49d06422f0223c4228bf46c7c35f64  24.csv
+e77734eff974b8f376847d38ed4fbeaaedde27e35d5743ac18cb430cf1fc34d3  28.csv
+b72b10f0c39525c42357e968a97a8357780aa468bb751a82945785bfbb8772d4  34.csv
+1950e4cdc0efc18a8fea01ded4a316d65b6ef9b8b216e5fd61352c655ad9acf8  35.csv
+efc93f77faab816f2379c1982d3344e543b417f6c95ec536c58599a34ef097ef  36.csv
+df7ef81e1e4a2de363efee4db180ad1b13203bf5e65c8fdcf536c66a1506aa48  37.csv
+1424526fcbabde30978135c42d166cbc30542074950fe433eeb2a281bd30e2de  38.csv
+1634c7ca610c351175d357e3f3abc06862dd437cf6191330a03f0883f08344b0  4.csv
+155c6372178da6e7b7f13dac1bde8e2a65b612f0e5180c0b02a6462949ad5d6d  43.csv
+aeb2b6b5de98c732acc6358fd5f4070b0ecbe6639160ba83c42f9374e6f52005  44.csv
+b0a8ef62b3bcbe3d05f779be8a625d6cb198ff91dc3b01dbbcffbac8c8220b56  45.csv
+cf40ef059e4b092b3c6a0a9cc5cac36fd7a9fe1b8742dab5e4788116cfdc8c52  46.csv
+c821820369e88eb8aacd84d679001f8a1cb87d6b61f9c8d9709c80cf9a945732  47.csv
+edbe8b656c89714af6e92999b86dab0349f7f22b8da1db9b359223ae0317cdcc  5.csv
+2645a36b35df33632431479070e543fa4a5bba1c82bb9ded9c60f0505e0a7da4  50.csv
+5732cb30b70981b1d11d21636b38ad36ddc19bbb54b7e9536061e6f07f7829e2  51.csv
+5e49008073ab052015fcbd42b8c921abb08b0938c803dd4b7405e62684e40a9d  53.csv
+083eb77c01dd9eaa03a4793645a615f113dbc706aabe523995222e11d6dcd995  8.csv

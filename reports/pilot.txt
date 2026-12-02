@@ -1,0 +1,29 @@
+NIRIKSHA PILOT (Phase 1, step 2) - fold 0 training cars [2, 4, 13, 37, 47, 53]
+Environment: {}
+Train: first 80% of each car's segments; validation: last 20% (time order). Fold-0 test cars untouched.
+One seed; CNN trained on every 5th window; ridge strength chosen on the validation slice (favours ridge).
+Validation sets differ slightly by window (a window must fit inside a segment).
+
+Median-prediction error on validation (MAE, raw units; scaled = MAE / training SD)
+
+target   W    ridge      cnn  cnn vs ridge  cnn scaled  cnn raw 5-95 cov
+ eLoad  10   17.400   14.219          -18%       0.534             0.899
+ eLoad  30   17.446   14.505          -17%       0.545             0.913
+ eLoad  60   17.474   14.846          -15%       0.558             0.900
+   maf  10    2.115    1.538          -27%       0.207             0.903
+   maf  30    2.115    1.533          -28%       0.207             0.884
+   maf  60    2.089    1.570          -25%       0.211             0.913
+  tPos  10    5.983    4.246          -29%       0.268             0.890
+  tPos  30    6.032    4.360          -28%       0.275             0.921
+  tPos  60    6.048    4.375          -28%       0.276             0.896
+
+By speed regime, W=10 (MAE ridge -> cnn, change)
+   eLoad: stopped 12.08->9.69 (-20%); crawl 15.16->12.95 (-15%); moderate 16.98->13.74 (-19%); higher 23.41->19.46 (-17%)
+     maf: stopped 1.72->0.40 (-77%); crawl 1.41->0.75 (-47%); moderate 1.71->1.31 (-23%); higher 4.18->3.52 (-16%)
+    tPos: stopped 3.08->0.56 (-82%); crawl 5.01->2.06 (-59%); moderate 6.23->4.87 (-22%); higher 8.34->6.41 (-23%)
+
+Window choice: mean scaled CNN error W10=0.336, W30=0.342, W60=0.348 -> W=10 s selected by the stated rule (lowest mean scaled error; one seed, so near-ties are not meaningful)
+CNN seconds per epoch (~106750 windows): eLoad W10 [5.4, 6.4, 6.2], eLoad W60 [13.1, 12.8, 13.5], maf W10 [4.1, 4.2, 4.6], maf W60 [10.6, 9.6, 10.7], tPos W10 [4.8, 3.6, 4.0], tPos W60 [8.9, 8.8, 8.3]
+
+Load-airflow link (Pearson r, load vs airflow / airflow per rpm): car 4: 0.83 / 0.82; car 13: 0.30 / 0.35; car 47: 0.27 / 0.31; car 53: 0.14 / 0.21
+Car 53 throttle zeros (share of seconds with throttle 0; share of those with load 0): stopped 0.99 / 0.00; crawl 0.79 / 0.01; moderate 0.35 / 0.26; higher 0.27 / 0.67

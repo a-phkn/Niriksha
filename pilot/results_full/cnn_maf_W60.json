@@ -1,0 +1,36 @@
+{
+ "model": "cnn",
+ "target": "maf",
+ "window": 60,
+ "n_val": 100893,
+ "mae": 1.4239450693130493,
+ "mae_scaled": 0.19175440073013306,
+ "seconds": 442.9,
+ "env": {
+  "python": "3.11.17",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "train_stride": 1,
+  "torch": "2.7.1"
+ },
+ "raw_cov_5_95": 0.9102316315304332,
+ "by_regime_mae": {
+  "stopped": 0.4244633913040161,
+  "crawl": 0.6729020476341248,
+  "moderate": 1.195966362953186,
+  "higher": 3.2188591957092285
+ },
+ "by_regime_n": {
+  "stopped": 10819,
+  "crawl": 9241,
+  "moderate": 62954,
+  "higher": 17849
+ },
+ "epochs": 3,
+ "epoch_seconds": [
+  135.0,
+  137.7,
+  146.5
+ ],
+ "train_windows": 346637
+}

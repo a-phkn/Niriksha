@@ -1,0 +1,63 @@
+Extracted features (2205, 728); zero-spread windows (skew/kurt set to 0): 18477
+Feature sets: 13 windows = 728 features; whole cycle only = 56 features
+Pools used: train 870 cycles (87 runs), dev 290 cycles (29 runs); test not read
+
+== All 14 physical sensors ==
+
+cooler (grades [np.int64(3), np.int64(20), np.int64(100)]; chance macro-F1 about 0.33)
+  CV inside train (mean macro-F1): 13 windows, k=5: 1.000; 13 windows, k=10: 1.000; 13 windows, k=20: 1.000; 13 windows, k=50: 1.000; 13 windows, k=100: 1.000; 13 windows, k=all: 0.992; whole cycle, k=5: 1.000; whole cycle, k=10: 1.000; whole cycle, k=20: 1.000; whole cycle, k=50: 1.000; whole cycle, k=all: 1.000
+  chosen: 13 windows, k=5
+  DEV macro-F1 1.000  95% interval (runs resampled) [1.000, 1.000]
+  confusion (rows true, cols predicted, grade order as above):
+      90    0    0
+       0  110    0
+       0    0   90
+
+valve (grades [np.int64(73), np.int64(80), np.int64(90), np.int64(100)]; chance macro-F1 about 0.25)
+  CV inside train (mean macro-F1): 13 windows, k=5: 1.000; 13 windows, k=10: 1.000; 13 windows, k=20: 1.000; 13 windows, k=50: 1.000; 13 windows, k=100: 1.000; 13 windows, k=all: 0.991; whole cycle, k=5: 0.289; whole cycle, k=10: 0.688; whole cycle, k=20: 0.842; whole cycle, k=50: 1.000; whole cycle, k=all: 0.999
+  chosen: 13 windows, k=5
+  DEV macro-F1 1.000  95% interval (runs resampled) [1.000, 1.000]
+  confusion (rows true, cols predicted, grade order as above):
+      90    0    0    0
+       0   90    0    0
+       0    0   50    0
+       0    0    0   60
+
+pump (grades [np.int64(0), np.int64(1), np.int64(2)]; chance macro-F1 about 0.33)
+  CV inside train (mean macro-F1): 13 windows, k=5: 0.707; 13 windows, k=10: 0.819; 13 windows, k=20: 0.994; 13 windows, k=50: 0.996; 13 windows, k=100: 0.993; 13 windows, k=all: 0.960; whole cycle, k=5: 0.536; whole cycle, k=10: 0.750; whole cycle, k=20: 0.989; whole cycle, k=50: 0.999; whole cycle, k=all: 0.999
+  chosen: whole cycle, k=50
+  DEV macro-F1 0.989  95% interval (runs resampled) [0.951, 1.000]
+  confusion (rows true, cols predicted, grade order as above):
+      80    0    0
+       0   60    0
+       0    3  147
+
+accumulator (grades [np.int64(90), np.int64(100), np.int64(115), np.int64(130)]; chance macro-F1 about 0.25)
+  CV inside train (mean macro-F1): 13 windows, k=5: 0.621; 13 windows, k=10: 0.675; 13 windows, k=20: 0.764; 13 windows, k=50: 0.950; 13 windows, k=100: 0.973; 13 windows, k=all: 0.830; whole cycle, k=5: 0.338; whole cycle, k=10: 0.384; whole cycle, k=20: 0.555; whole cycle, k=50: 0.847; whole cycle, k=all: 0.930
+  chosen: 13 windows, k=100
+  DEV macro-F1 0.967  95% interval (runs resampled) [0.907, 0.996]
+  confusion (rows true, cols predicted, grade order as above):
+      70    0    0    0
+       2   48    0    0
+       0    1   79    0
+       0    0    7   83
+
+== Single sensors (dev macro-F1; each sensor's own 13-window or whole-cycle set, chosen by CV in train) ==
+sensor       cooler        valve         pump  accumulator
+PS1           1.000        1.000        0.768        0.946
+PS2           0.993        1.000        0.479        0.696
+PS3           0.990        0.997        0.585        0.696
+PS4           0.724        0.126        0.217        0.245
+PS5           1.000        0.138        0.462        0.382
+PS6           1.000        0.206        0.412        0.333
+EPS1          1.000        1.000        0.901        0.813
+FS1           0.993        1.000        0.979        0.857
+FS2           1.000        0.202        0.364        0.310
+TS1           1.000        0.265        0.429        0.369
+TS2           1.000        0.278        0.415        0.303
+TS3           1.000        0.295        0.407        0.267
+TS4           1.000        0.171        0.353        0.250
+VS1           0.983        0.155        0.411        0.277
+
+These are development-pool results for a baseline in the published style; they do not replicate
+the 1% figure in Goodarzi et al., which used a random split and the accumulator only.

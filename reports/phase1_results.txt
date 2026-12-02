@@ -1,0 +1,212 @@
+Niriksha Phase 1 results, generated 28 Oct 2026 04:24 from results/fold0-3 (4 folds x 3 seeds; test cars only)
+
+########## analysis/phase1_analysis.py
+[check] eLoad fold 0: every model scored on identical calibration and test rows: True
+[check] eLoad fold 1: every model scored on identical calibration and test rows: True
+[check] eLoad fold 2: every model scored on identical calibration and test rows: True
+[check] eLoad fold 3: every model scored on identical calibration and test rows: True
+[check] tPos fold 0: every model scored on identical calibration and test rows: True
+[check] tPos fold 1: every model scored on identical calibration and test rows: True
+[check] tPos fold 2: every model scored on identical calibration and test rows: True
+[check] tPos fold 3: every model scored on identical calibration and test rows: True
+[check] maf fold 0: every model scored on identical calibration and test rows: True
+[check] maf fold 1: every model scored on identical calibration and test rows: True
+[check] maf fold 2: every model scored on identical calibration and test rows: True
+[check] maf fold 3: every model scored on identical calibration and test rows: True
+
+===== Load (% pts): 12 test cars [1, 2, 4, 11, 12, 13, 35, 37, 43, 45, 47, 53]
+  mCNN            mean per car  13.725   1:17.84 2:9.63 4:8.35 11:15.00 12:12.27 13:15.53 35:7.68 37:18.81 43:12.50 45:15.20 47:14.42 53:17.45
+  mGRU            mean per car  14.278   1:18.86 2:10.93 4:8.55 11:15.33 12:12.46 13:16.68 35:8.03 37:18.87 43:12.14 45:17.09 47:14.73 53:17.68
+  XGBoost         mean per car  14.829   1:19.13 2:12.04 4:9.01 11:16.88 12:12.56 13:19.12 35:7.06 37:18.51 43:11.78 45:18.04 47:16.32 53:17.50
+  linQ            mean per car  16.729   1:17.04 2:11.74 4:10.89 11:18.12 12:15.34 13:23.59 35:7.44 37:20.97 43:12.41 45:26.12 47:18.12 53:18.98
+  ridge           mean per car  16.947   1:18.47 2:11.89 4:11.66 11:16.72 12:16.10 13:23.52 35:9.47 37:20.42 43:14.57 45:23.10 47:18.84 53:18.61
+  mCNN s0         mean per car  13.700   1:17.80 2:9.49 4:8.85 11:15.54 12:11.51 13:15.41 35:7.39 37:19.02 43:12.10 45:14.54 47:15.06 53:17.72
+  mCNN noHist s0  mean per car  16.817   1:17.57 2:14.55 4:9.86 11:19.65 12:13.63 13:24.23 35:8.26 37:19.32 43:13.73 45:23.18 47:20.62 53:17.21
+  sepCNN s0       mean per car  14.171   1:17.64 2:10.79 4:9.21 11:15.48 12:13.35 13:15.26 35:7.67 37:18.64 43:13.81 45:14.89 47:15.00 53:18.30
+  seed spread of mCNN per car (SD over 3 seeds): median 0.446, max 0.686
+  -- comparisons (paired by car, two-sided Wilcoxon signed-rank; exploratory)
+    mCNN vs ridge: mean 13.725 vs 16.947 (-19.0%), better on 12/12 cars, worse on 0, Wilcoxon p = 0.000
+    mCNN vs linQ: mean 13.725 vs 16.729 (-18.0%), better on 9/12 cars, worse on 3, Wilcoxon p = 0.007
+    mCNN vs XGBoost: mean 13.725 vs 14.829 (-7.4%), better on 9/12 cars, worse on 3, Wilcoxon p = 0.042
+    mCNN vs mGRU: mean 13.725 vs 14.278 (-3.9%), better on 11/12 cars, worse on 1, Wilcoxon p = 0.012
+    mCNN s0 vs mCNN noHist s0: mean 13.700 vs 16.817 (-18.5%), better on 10/12 cars, worse on 2, Wilcoxon p = 0.003
+    mCNN s0 vs sepCNN s0: mean 13.700 vs 14.171 (-3.3%), better on 7/12 cars, worse on 5, Wilcoxon p = 0.110
+    mCNN vs sepCNN s0: mean 13.725 vs 14.171 (-3.1%), better on 7/12 cars, worse on 5, Wilcoxon p = 0.064
+  -- H1 by speed regime, mean per car (mCNN vs ridge | vs linQ)
+    stopped   vs ridge:  11.79 vs  11.79 ( -0.0%), better on 4/12 cars, p = 0.677
+    stopped   vs linQ :  11.79 vs  12.08 ( -2.4%), better on 7/12 cars, p = 0.850
+    crawl     vs ridge:  13.73 vs  13.14 ( +4.5%), better on 6/12 cars, p = 0.424
+    crawl     vs linQ :  13.73 vs  13.29 ( +3.3%), better on 6/12 cars, p = 0.677
+    moderate  vs ridge:  13.22 vs  16.16 (-18.1%), better on 12/12 cars, p = 0.000
+    moderate  vs linQ :  13.22 vs  15.64 (-15.4%), better on 10/12 cars, p = 0.005
+    higher    vs ridge:  14.97 vs  21.02 (-28.8%), better on 12/12 cars, p = 0.000
+    higher    vs linQ :  14.97 vs  20.75 (-27.9%), better on 12/12 cars, p = 0.000
+  -- H2 coverage of the 90% range per test car: raw -> after CQR (mean over seeds)
+    mCNN     mean 0.758 -> 0.878; closer to 90% on 8/12 cars (p = 0.021); cars within 85-95% after: 3; min after 0.70 (car 37); interval score 89.01 -> 81.97; width after 57.84
+             per car after CQR: 1:0.84 2:0.97 4:0.99 11:0.75 12:0.89 13:0.98 35:0.91 37:0.70 43:0.84 45:0.96 47:0.94 53:0.78
+    mGRU     mean 0.765 -> 0.881; closer to 90% on 10/12 cars (p = 0.005); cars within 85-95% after: 3; min after 0.72 (car 37); interval score 89.53 -> 81.49; width after 58.94
+             per car after CQR: 1:0.83 2:0.95 4:0.99 11:0.78 12:0.86 13:0.97 35:0.93 37:0.72 43:0.85 45:0.96 47:0.94 53:0.80
+    XGBoost  mean 0.727 -> 0.884; closer to 90% on 11/12 cars (p = 0.003); cars within 85-95% after: 2; min after 0.72 (car 37); interval score 95.56 -> 85.24; width after 63.30
+             per car after CQR: 1:0.84 2:0.97 4:0.99 11:0.82 12:0.86 13:0.99 35:0.88 37:0.72 43:0.85 45:0.95 47:0.97 53:0.76
+    linQ     mean 0.874 -> 0.899; closer to 90% on 6/12 cars (p = 0.910); cars within 85-95% after: 3; min after 0.77 (car 37); interval score 85.07 -> 84.58; width after 66.88
+             per car after CQR: 1:0.79 2:0.91 4:0.98 11:0.98 12:0.95 13:0.86 35:0.98 37:0.77 43:0.85 45:0.98 47:0.89 53:0.84
+
+===== Throttle (% pts): 7 test cars [1, 4, 12, 35, 37, 43, 53]
+  mCNN            mean per car   2.814   1:2.28 4:1.91 12:1.95 35:1.97 37:2.66 43:1.68 53:7.24
+  mGRU            mean per car   2.828   1:2.28 4:2.09 12:1.81 35:2.00 37:2.42 43:1.71 53:7.49
+  XGBoost         mean per car   2.815   1:2.62 4:1.89 12:1.87 35:2.06 37:2.15 43:1.56 53:7.55
+  linQ            mean per car   3.130   1:2.41 4:2.40 12:2.77 35:2.23 37:3.11 43:1.88 53:7.11
+  ridge           mean per car   3.364   1:2.98 4:2.90 12:3.25 35:2.50 37:2.91 43:2.03 53:6.97
+  mCNN s0         mean per car   2.804   1:2.17 4:1.92 12:1.95 35:1.96 37:2.72 43:1.66 53:7.25
+  mCNN noHist s0  mean per car   3.045   1:2.50 4:2.14 12:2.17 35:1.78 37:2.57 43:1.88 53:8.27
+  sepCNN s0       mean per car   2.942   1:2.72 4:1.96 12:1.52 35:2.26 37:2.26 43:1.59 53:8.27
+  seed spread of mCNN per car (SD over 3 seeds): median 0.064, max 0.173
+  -- comparisons (paired by car, two-sided Wilcoxon signed-rank; exploratory)
+    mCNN vs ridge: mean 2.814 vs 3.364 (-16.3%), better on 6/7 cars, worse on 1, Wilcoxon p = 0.047
+    mCNN vs linQ: mean 2.814 vs 3.130 (-10.1%), better on 6/7 cars, worse on 1, Wilcoxon p = 0.031
+    mCNN vs XGBoost: mean 2.814 vs 2.815 (-0.0%), better on 3/7 cars, worse on 4, Wilcoxon p = 1.000
+    mCNN vs mGRU: mean 2.814 vs 2.828 (-0.5%), better on 4/7 cars, worse on 2, Wilcoxon p = 0.688
+    mCNN s0 vs mCNN noHist s0: mean 2.804 vs 3.045 (-7.9%), better on 5/7 cars, worse on 2, Wilcoxon p = 0.078
+    mCNN s0 vs sepCNN s0: mean 2.804 vs 2.942 (-4.7%), better on 4/7 cars, worse on 3, Wilcoxon p = 0.688
+    mCNN vs sepCNN s0: mean 2.814 vs 2.942 (-4.3%), better on 4/7 cars, worse on 3, Wilcoxon p = 0.688
+  -- H1 by speed regime, mean per car (mCNN vs ridge | vs linQ)
+    stopped   vs ridge:   1.23 vs   2.07 (-40.9%), better on 5/7 cars, p = 0.078
+    stopped   vs linQ :   1.23 vs   1.42 (-14.0%), better on 3/7 cars, p = 1.000
+    crawl     vs ridge:   1.69 vs   2.50 (-32.5%), better on 7/7 cars, p = 0.016
+    crawl     vs linQ :   1.69 vs   1.97 (-14.4%), better on 5/7 cars, p = 0.156
+    moderate  vs ridge:   2.83 vs   3.29 (-13.8%), better on 6/7 cars, p = 0.219
+    moderate  vs linQ :   2.83 vs   3.05 ( -7.0%), better on 6/7 cars, p = 0.297
+    higher    vs ridge:   4.14 vs   4.63 (-10.5%), better on 5/7 cars, p = 0.297
+    higher    vs linQ :   4.14 vs   4.74 (-12.7%), better on 6/7 cars, p = 0.031
+  -- H2 coverage of the 90% range per test car: raw -> after CQR (mean over seeds)
+    mCNN     mean 0.747 -> 0.843; closer to 90% on 5/7 cars (p = 0.219); cars within 85-95% after: 2; min after 0.68 (car 53); interval score 23.42 -> 23.70; width after 11.53
+             per car after CQR: 1:0.86 4:0.98 12:0.79 35:0.85 37:0.79 43:0.95 53:0.68
+    mGRU     mean 0.735 -> 0.837; closer to 90% on 4/7 cars (p = 0.219); cars within 85-95% after: 3; min after 0.60 (car 53); interval score 25.40 -> 25.24; width after 11.36
+             per car after CQR: 1:0.88 4:0.99 12:0.81 35:0.86 37:0.79 43:0.95 53:0.60
+    XGBoost  mean 0.716 -> 0.831; closer to 90% on 6/7 cars (p = 0.078); cars within 85-95% after: 4; min after 0.52 (car 53); interval score 27.70 -> 27.39; width after 10.52
+             per car after CQR: 1:0.89 4:0.99 12:0.74 35:0.87 37:0.86 43:0.95 53:0.52
+    linQ     mean 0.845 -> 0.857; closer to 90% on 4/7 cars (p = 0.812); cars within 85-95% after: 2; min after 0.69 (car 53); interval score 26.29 -> 27.40; width after 14.09
+             per car after CQR: 1:0.97 4:0.99 12:0.70 35:0.91 37:0.83 43:0.92 53:0.69
+
+===== Airflow (g/s): 8 test cars [4, 11, 12, 13, 43, 45, 47, 53]
+  mCNN            mean per car   2.842   4:1.68 11:4.78 12:2.76 13:2.94 43:2.89 45:2.53 47:2.02 53:3.13
+  mGRU            mean per car   2.805   4:1.64 11:4.59 12:2.53 13:3.09 43:2.92 45:2.57 47:2.03 53:3.06
+  XGBoost         mean per car   2.958   4:1.54 11:6.60 12:2.43 13:3.12 43:2.00 45:2.75 47:2.08 53:3.14
+  linQ            mean per car   3.153   4:2.41 11:3.67 12:3.69 13:4.48 43:2.92 45:2.88 47:2.56 53:2.62
+  ridge           mean per car   3.107   4:2.81 11:3.27 12:3.91 13:3.94 43:3.05 45:2.97 47:2.52 53:2.38
+  mCNN s0         mean per car   2.774   4:1.71 11:4.43 12:2.59 13:2.92 43:2.90 45:2.52 47:2.03 53:3.11
+  mCNN noHist s0  mean per car   3.191   4:1.33 11:5.32 12:3.86 13:3.53 43:2.93 45:2.93 47:2.48 53:3.16
+  sepCNN s0       mean per car   2.798   4:1.48 11:4.68 12:2.68 13:3.11 43:2.91 45:2.45 47:1.94 53:3.14
+  seed spread of mCNN per car (SD over 3 seeds): median 0.022, max 0.250
+  -- comparisons (paired by car, two-sided Wilcoxon signed-rank; exploratory)
+    mCNN vs ridge: mean 2.842 vs 3.107 (-8.5%), better on 6/8 cars, worse on 2, Wilcoxon p = 0.461
+    mCNN vs linQ: mean 2.842 vs 3.153 (-9.9%), better on 6/8 cars, worse on 2, Wilcoxon p = 0.312
+    mCNN vs XGBoost: mean 2.842 vs 2.958 (-3.9%), better on 5/8 cars, worse on 3, Wilcoxon p = 0.844
+    mCNN vs mGRU: mean 2.842 vs 2.805 (+1.3%), better on 4/8 cars, worse on 4, Wilcoxon p = 0.461
+    mCNN s0 vs mCNN noHist s0: mean 2.774 vs 3.191 (-13.1%), better on 7/8 cars, worse on 1, Wilcoxon p = 0.039
+    mCNN s0 vs sepCNN s0: mean 2.774 vs 2.798 (-0.9%), better on 5/8 cars, worse on 3, Wilcoxon p = 0.641
+    mCNN vs sepCNN s0: mean 2.842 vs 2.798 (+1.6%), better on 3/8 cars, worse on 5, Wilcoxon p = 0.312
+  -- H1 by speed regime, mean per car (mCNN vs ridge | vs linQ)
+    stopped   vs ridge:   1.62 vs   1.84 (-12.1%), better on 5/8 cars, p = 0.742
+    stopped   vs linQ :   1.62 vs   1.39 (+16.9%), better on 5/8 cars, p = 0.641
+    crawl     vs ridge:   1.68 vs   1.90 (-11.7%), better on 6/8 cars, p = 0.250
+    crawl     vs linQ :   1.68 vs   1.58 ( +6.1%), better on 6/8 cars, p = 0.383
+    moderate  vs ridge:   2.35 vs   2.50 ( -5.7%), better on 5/8 cars, p = 0.641
+    moderate  vs linQ :   2.35 vs   2.57 ( -8.5%), better on 5/8 cars, p = 0.547
+    higher    vs ridge:   4.26 vs   4.81 (-11.4%), better on 6/8 cars, p = 0.148
+    higher    vs linQ :   4.26 vs   5.00 (-14.8%), better on 6/8 cars, p = 0.148
+  -- H2 coverage of the 90% range per test car: raw -> after CQR (mean over seeds)
+    mCNN     mean 0.657 -> 0.831; closer to 90% on 5/8 cars (p = 0.195); cars within 85-95% after: 0; min after 0.48 (car 11); interval score 25.24 -> 20.92; width after 11.64
+             per car after CQR: 4:0.99 11:0.48 12:0.83 13:0.99 43:0.75 45:0.96 47:0.96 53:0.68
+    mGRU     mean 0.664 -> 0.828; closer to 90% on 5/8 cars (p = 0.195); cars within 85-95% after: 0; min after 0.50 (car 11); interval score 24.22 -> 19.72; width after 11.25
+             per car after CQR: 4:0.99 11:0.50 12:0.77 13:0.99 43:0.75 45:0.98 47:0.97 53:0.69
+    XGBoost  mean 0.629 -> 0.803; closer to 90% on 6/8 cars (p = 0.109); cars within 85-95% after: 0; min after 0.32 (car 11); interval score 27.85 -> 24.74; width after 11.34
+             per car after CQR: 4:0.99 11:0.32 12:0.72 13:0.99 43:0.77 45:0.97 47:0.97 53:0.69
+    linQ     mean 0.810 -> 0.897; closer to 90% on 4/8 cars (p = 0.641); cars within 85-95% after: 2; min after 0.73 (car 12); interval score 21.11 -> 19.64; width after 13.69
+             per car after CQR: 4:0.98 11:0.88 12:0.73 13:0.82 43:0.90 45:0.97 47:0.96 53:0.95
+
+########## analysis/extra_checks.py
+--- fewer readings: masked CNN, same rows, mean over 3 seeds, per test car (full -> reduced)
+  load without throttle      13.56 -> 15.44 (+14%), worse on 7/7 cars, p=0.016 | 1:17.84->18.99 43:12.50->14.63 12:12.27->14.18 35:7.68->10.29 4:8.35->12.80 37:18.81->19.18 53:17.45->17.99
+  airflow without throttle   2.62 -> 3.47 (+33%), worse on 2/4 cars, p=nan | 43:2.89->2.77 12:2.76->4.51 4:1.68->3.93 53:3.13->2.67
+  throttle without airflow   3.19 -> 3.85 (+21%), worse on 3/4 cars, p=nan | 43:1.68->1.93 12:1.95->3.02 4:1.91->3.85 53:7.24->6.60
+--- error relative to spread by speed regime (MAE / SD of the reading in that regime, per test car, seed 0)
+  eLoad stopped: spread 10.79, CNN 1.03 ridge 1.10 linQ 1.14 | crawl: spread 17.21, CNN 0.79 ridge 0.77 linQ 0.78 | moderate: spread 24.00, CNN 0.55 ridge 0.67 linQ 0.64 | higher: spread 27.49, CNN 0.55 ridge 0.76 linQ 0.74
+  tPos  stopped: spread 3.00, CNN 0.45 ridge 0.77 linQ 0.54 | crawl: spread 4.20, CNN 0.45 ridge 0.63 linQ 0.50 | moderate: spread 7.62, CNN 0.36 ridge 0.44 linQ 0.40 | higher: spread 10.07, CNN 0.39 ridge 0.47 linQ 0.47
+  maf   stopped: spread 1.29, CNN 1.13 ridge 1.29 linQ 1.12 | crawl: spread 2.25, CNN 0.74 ridge 0.84 linQ 0.74 | moderate: spread 5.26, CNN 0.48 ridge 0.50 linQ 0.52 | higher: spread 9.07, CNN 0.49 ridge 0.56 linQ 0.58
+--- car 53 throttle scale vs other throttle cars
+  car  1: throttle p5/p50/p95  14.1/ 17.6/ 28.6; exactly 0: 0.00 (while moving 0.00)
+  car  4: throttle p5/p50/p95   4.3/  6.7/ 28.2; exactly 0: 0.00 (while moving 0.00)
+  car 12: throttle p5/p50/p95  14.1/ 17.2/ 34.5; exactly 0: 0.00 (while moving 0.00)
+  car 35: throttle p5/p50/p95  12.6/ 14.5/ 27.8; exactly 0: 0.00 (while moving 0.00)
+  car 37: throttle p5/p50/p95  14.5/ 18.0/ 27.8; exactly 0: 0.00 (while moving 0.00)
+  car 43: throttle p5/p50/p95  14.1/ 16.5/ 30.2; exactly 0: 0.00 (while moving 0.00)
+  car 53: throttle p5/p50/p95   0.0/  0.8/ 45.1; exactly 0: 0.47 (while moving 0.32)
+
+########## POST-HOC (specified in the team brief before running, 28 Oct 2026): per-car first-drive calibration
+########## analysis/percar_calibration.py + analysis/percar_summary.py (outputs in analysis/out/)
+== Load (12 cars), mcnn
+  coverage  pooled: mean 0.878, within 85-95% 3, min 0.70, max 0.99, mean distance from 90% 0.080
+  coverage  per-car: mean 0.871, within 85-95% 9, min 0.80, max 0.92, mean distance from 90% 0.033
+  distance from 90% smaller with per-car on 10/12 cars, Wilcoxon p = 0.005
+  interval score pooled 81.97 -> per-car 75.51; better on 11/12, p = 0.001; width 57.84 -> 54.79
+  per car (pooled -> per-car coverage): 1:0.84->0.92 2:0.97->0.81 4:0.99->0.87 11:0.75->0.80 12:0.89->0.91 13:0.98->0.90 35:0.91->0.86 37:0.70->0.83 43:0.84->0.88 45:0.96->0.89 47:0.94->0.89 53:0.78->0.90
+== Throttle (7 cars), mcnn
+  coverage  pooled: mean 0.843, within 85-95% 2, min 0.68, max 0.98, mean distance from 90% 0.094
+  coverage  per-car: mean 0.881, within 85-95% 6, min 0.77, max 0.93, mean distance from 90% 0.029
+  distance from 90% smaller with per-car on 6/7 cars, Wilcoxon p = 0.031
+  interval score pooled 23.70 -> per-car 20.06; better on 6/7, p = 0.078; width 11.53 -> 11.15
+  per car (pooled -> per-car coverage): 1:0.86->0.91 4:0.98->0.93 12:0.79->0.89 35:0.85->0.89 37:0.79->0.77 43:0.95->0.89 53:0.68->0.89
+== Airflow (8 cars), mcnn
+  coverage  pooled: mean 0.831, within 85-95% 0, min 0.48, max 0.99, mean distance from 90% 0.145
+  coverage  per-car: mean 0.839, within 85-95% 6, min 0.60, max 0.91, mean distance from 90% 0.065
+  distance from 90% smaller with per-car on 7/8 cars, Wilcoxon p = 0.016
+  interval score pooled 20.92 -> per-car 17.01; better on 7/8, p = 0.016; width 11.64 -> 9.85
+  per car (pooled -> per-car coverage): 4:0.99->0.90 11:0.48->0.60 12:0.83->0.80 13:0.99->0.91 43:0.75->0.87 45:0.96->0.91 47:0.96->0.87 53:0.68->0.85
+== Load (12 cars), mgru
+  coverage  pooled: mean 0.881, within 85-95% 3, min 0.72, max 0.99, mean distance from 90% 0.077
+  coverage  per-car: mean 0.873, within 85-95% 9, min 0.80, max 0.92, mean distance from 90% 0.031
+  distance from 90% smaller with per-car on 10/12 cars, Wilcoxon p = 0.005
+  interval score pooled 81.49 -> per-car 76.69; better on 11/12, p = 0.001; width 58.94 -> 56.57
+  per car (pooled -> per-car coverage): 1:0.83->0.92 2:0.95->0.81 4:0.99->0.88 11:0.78->0.80 12:0.86->0.87 13:0.97->0.90 35:0.93->0.86 37:0.72->0.85 43:0.85->0.90 45:0.96->0.88 47:0.94->0.90 53:0.80->0.89
+== Throttle (7 cars), mgru
+  coverage  pooled: mean 0.837, within 85-95% 3, min 0.60, max 0.99, mean distance from 90% 0.100
+  coverage  per-car: mean 0.872, within 85-95% 6, min 0.70, max 0.92, mean distance from 90% 0.037
+  distance from 90% smaller with per-car on 6/7 cars, Wilcoxon p = 0.219
+  interval score pooled 25.24 -> per-car 20.84; better on 5/7, p = 0.219; width 11.36 -> 11.53
+  per car (pooled -> per-car coverage): 1:0.88->0.92 4:0.99->0.91 12:0.81->0.89 35:0.86->0.90 37:0.79->0.70 43:0.95->0.90 53:0.60->0.89
+== Airflow (8 cars), mgru
+  coverage  pooled: mean 0.828, within 85-95% 0, min 0.50, max 0.99, mean distance from 90% 0.150
+  coverage  per-car: mean 0.846, within 85-95% 6, min 0.63, max 0.91, mean distance from 90% 0.056
+  distance from 90% smaller with per-car on 8/8 cars, Wilcoxon p = 0.008
+  interval score pooled 19.72 -> per-car 16.20; better on 8/8, p = 0.008; width 11.25 -> 9.87
+  per car (pooled -> per-car coverage): 4:0.99->0.91 11:0.50->0.63 12:0.77->0.82 13:0.99->0.90 43:0.75->0.87 45:0.98->0.90 47:0.97->0.88 53:0.69->0.86
+
+########## analysis/alert_rule.py (rule fixed on calibration cars before scoring test cars, 28 Oct 2026; see team brief)
+# python -B analysis/alert_rule.py . select
+CALIBRATION cars, pooled ranges, on-delay = off-delay = P; alerts per driving hour (mean of 3 seeds per car)
+  P= 5s  median car 12.752  mean 24.923  worst  91.30  cars above 0.1/h: 12/12  above 1/h: 12/12
+  P=10s  median car  4.019  mean 10.843  worst  59.65  cars above 0.1/h: 12/12  above 1/h: 10/12
+  P=15s  median car  0.733  mean  5.434  worst  38.23  cars above 0.1/h: 12/12  above 1/h: 5/12
+  P=20s  median car  0.408  mean  3.530  worst  28.48  cars above 0.1/h: 9/12  above 1/h: 5/12
+  P=30s  median car  0.263  mean  1.746  worst  16.32  cars above 0.1/h: 8/12  above 1/h: 3/12
+  P=45s  median car  0.073  mean  0.887  worst   8.96  cars above 0.1/h: 5/12  above 1/h: 1/12
+  P=60s  median car  0.000  mean  0.481  worst   5.09  cars above 0.1/h: 2/12  above 1/h: 1/12
+  P=90s  median car  0.000  mean  0.191  worst   1.84  cars above 0.1/h: 2/12  above 1/h: 1/12
+# python -B analysis/alert_rule.py . 45 percar
+TEST cars, P=45s, pool ranges: median 0.107/h, mean 0.822, worst 7.18 (car 11), above 0.1/h: 6/12, above 1/h: 2/12
+   per car: 1:0.19 2:0.00 4:0.00 11:7.18 12:0.14 13:0.00 35:0.18 37:1.35 43:0.07 45:0.01 47:0.06 53:0.68
+TEST cars, P=45s, car ranges: median 0.080/h, mean 0.477, worst 4.11 (car 11), above 0.1/h: 5/12, above 1/h: 1/12
+   per car: 1:0.05 2:0.00 4:0.00 11:4.11 12:0.09 13:0.00 35:0.18 37:0.95 43:0.07 45:0.02 47:0.12 53:0.13
+
+########## analysis/alert_detail.py (no-persistence ablation, alerts by speed state, what triggered alerts)
+P= 1s: median 216.394/h, mean 366.93, worst 865.93
+P=45s: median 0.107/h, mean 0.82, worst 7.18
+
+seed 0, test cars: 123 alert episodes in 334 driving hours
+  by reading: eLoad: 63, maf: 46, tPos: 14
+  by car: 1: 7, 11: 38, 35: 2, 37: 17, 45: 1, 47: 1, 53: 57
+  by speed when the alert fired (episodes / hours in that state): stopped: 70 / 31 h = 2.277/h, crawl: 14 / 36 h = 0.385/h, moderate: 9 / 168 h = 0.054/h, higher: 30 / 99 h = 0.303/h
+  direction: above range 72, below 51; duration median 59 s, max 310 s
+  without car 11: 85 episodes; by reading: eLoad: 58, tPos: 14, maf: 13
+  top 5 by size of deviation: [(37, 'tPos', 63, 75, 70.5, 'above'), (37, 'tPos', 63, 81, 70.1, 'above'), (37, 'tPos', 49, 70, 69.9, 'above'), (37, 'tPos', 98, 78, 69.7, 'above'), (11, 'eLoad', 45, 9, 55.2, 'above')]
