@@ -95,6 +95,10 @@ B = `/opt/anaconda3/bin/python` (PyTorch + matplotlib, for figures and the demo)
 | `analysis/drift_monitor.py .` | E | `drift_monitor.txt` | post-hoc: long-window drift check (future work) |
 
 Other result folders: `results_xgb5000/` (XGBoost re-run, 5,000 rounds), `results_xgb20000/` (fold 3 load only).
+
+Saved predictions (`*.npz`, about 5 GB) are not in the git repository; the trained masked-model weights
+(`results/fold*/m*_W30_s*.pt`, 720 KB) are. To regenerate the predictions, run `train/run_fold.sh` (hours); the demo and
+the analysis scripts above need them. The raw LEVIN data (`data_levin/`) is not included either: see the credit below.
 For the final presentation (written, not yet run): `demo/monitor_demo.py`, `analysis/make_figures.py`,
 `analysis/baseline_table.py` (env B).
 The scripts added on 1 Dec (posthoc_cnn_xgb, alert_rate_models, names_right_reading, air_separate_compare,

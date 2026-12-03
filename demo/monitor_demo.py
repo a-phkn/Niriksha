@@ -22,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--fold", type=int, required=True); ap.add_argument("--car", type=int, required=True)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--drive", type=int, default=0, help="0 = longest drive")
 ap.add_argument("--fault", default=None, help="reading:kind:size, e.g. tPos:bias:-1, maf:drift:2, eLoad:stuck:0")
+ap.add_argument("--plot-seconds", type=int, default=900, help="the plot shows the first N seconds of the drive (default 15 min); all alerts are still printed")
 a = ap.parse_args()
 P_ON, FAULT_S, FAULT_AT = 45, 120, 120                     # Phase 1 rule; official fault length; fault start (s)
 LIM = {"eLoad": (0.0, 100.0), "tPos": (0.0, 100.0), "maf": (0.0, np.inf)}   # display clipping, as alerts/fill_real.py
@@ -111,17 +112,17 @@ if fwin:
 # ---- figure
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 fig, axs = plt.subplots(len(readings), 1, figsize=(11, 2.6 * len(readings)), sharex=True, squeeze=False)
-tsec = np.arange(L)
+W = min(L, a.plot_seconds); tsec = np.arange(W)      # the whole drive can be hours; the plot zooms on its start (the fault is at 120 s)
 for ax, t in zip(axs[:, 0], readings):
     r = res[t]
-    ax.fill_between(tsec, r["lo"], r["hi"], color="#9ecae1", alpha=0.6, label="calibrated 90% range")
-    ax.plot(tsec, r["mid"], color="#3182bd", lw=0.8, label="model's middle guess")
-    ax.plot(tsec, r["y"], color="black", lw=0.8, label="measured" + (" (with injected fault)" if a.fault and t == a.fault.split(":")[0] else ""))
+    ax.fill_between(tsec, r["lo"][:W], r["hi"][:W], color="#9ecae1", alpha=0.6, label="calibrated 90% range")
+    ax.plot(tsec, r["mid"][:W], color="#3182bd", lw=0.8, label="model's middle guess")
+    ax.plot(tsec, r["y"][:W], color="black", lw=0.8, label="measured" + (" (with injected fault)" if a.fault and t == a.fault.split(":")[0] else ""))
     if fwin: ax.axvspan(*fwin, color="#fcbba1", alpha=0.5, label="fault window")
-    for at in r["alerts"]: ax.axvline(at, color="#de2d26", lw=1.5)
+    for at in [x for x in r["alerts"] if x < W]: ax.axvline(at, color="#de2d26", lw=1.5)
     ax.set_ylabel(NAMES[t]); ax.grid(alpha=0.3)
 axs[0, 0].legend(loc="upper right", fontsize=8, ncol=2)
-axs[-1, 0].set_xlabel("seconds into the drive (red lines = alerts)")
+axs[-1, 0].set_xlabel(f"seconds into the drive, first {W} s shown (red lines = alerts)")
 axs[0, 0].set_title(f"Niriksha monitor on unseen car {a.car} (fold {a.fold}, masked CNN seed {a.seed})" + (f", fault {a.fault}" if a.fault else ""))
 os.makedirs(os.path.join(ROOT, "reports", "figures"), exist_ok=True)
 path = os.path.join(ROOT, "reports", "figures", f"demo_fold{a.fold}_car{a.car}" + (f"_{a.fault.replace(':', '_')}" if a.fault else "") + ".png")

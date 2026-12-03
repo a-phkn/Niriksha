@@ -6,3 +6,4 @@ train/cache/
 *.pt
 archive_maintai/data/
 archive_maintai/models/
+!results/fold*/m*_W30_s*.pt
