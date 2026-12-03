@@ -1,0 +1,25 @@
+Baseline comparison table, test cars, mean over cars (seeds averaged within each car)
+
+Engine load
+  model                     raw MAE  scaled  coverage   width int. score    alerts/h, all 3 readings (median car)
+  Masked CNN                 13.725   0.524     0.878   57.84      81.97                                    0.107
+  Masked GRU                 14.278   0.545     0.881   58.94      81.49                                    0.049
+  XGBoost (5,000 rounds)     14.872   0.567     0.890   63.64      87.27                                    0.044
+  Linear quantile            16.729   0.639     0.899   66.88      84.58                                    0.000
+  Ridge                      16.947   0.647         -       -          -                                        -
+
+Throttle
+  model                     raw MAE  scaled  coverage   width int. score    alerts/h, all 3 readings (median car)
+  Masked CNN                  2.814   0.299     0.843   11.53      23.70                                    0.107
+  Masked GRU                  2.828   0.302     0.837   11.36      25.24                                    0.049
+  XGBoost (5,000 rounds)      2.823   0.298     0.833   10.54      27.59                                    0.044
+  Linear quantile             3.130   0.330     0.857   14.09      27.40                                    0.000
+  Ridge                       3.364   0.349         -       -          -                                        -
+
+Airflow
+  model                     raw MAE  scaled  coverage   width int. score    alerts/h, all 3 readings (median car)
+  Masked CNN                  2.842   0.390     0.831   11.64      20.92                                    0.107
+  Masked GRU                  2.805   0.385     0.828   11.25      19.72                                    0.049
+  XGBoost (5,000 rounds)      2.937   0.403     0.817   11.28      24.79                                    0.044
+  Linear quantile             3.153   0.434     0.897   13.69      19.64                                    0.000
+  Ridge                       3.107   0.428         -       -          -                                        -
