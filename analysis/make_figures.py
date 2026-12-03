@@ -109,7 +109,7 @@ fig, ax = plt.subplots(figsize=(7, 3.8))
 ax.semilogy(Ps, [max(v, 1e-3) for v in med], "o-", color="#08519c", label="median calibration car")
 ax.semilogy(Ps, worst, "s--", color="#de2d26", label="worst calibration car")
 ax.axhline(0.1, color="k", lw=0.8); ax.text(Ps[0], 0.12, "budget 0.1 per hour", fontsize=8); ax.axvline(45, color="#31a354", lw=1)
-ax.set_xlabel("on-delay P (s): reading outside its range this long before an alert"); ax.set_ylabel("alerts per driving hour (log scale; 0 is drawn at 0.001)")
+ax.set_xlabel("on-delay P (s): reading outside its range this long before an alert"); ax.set_ylabel("alerts per driving hour\n(log scale; 0 shown at 0.001)")
 ax.set_title("Alert rule chosen on calibration cars: shortest P meeting the budget = 45 s"); ax.legend(fontsize=8); ax.grid(alpha=0.3)
 save(fig, "fig5_alerts_vs_ondelay.png"); print(f"Check 5: P=45 median {med[Ps.index(45)]} (Phase 1: 0.073)")
 
