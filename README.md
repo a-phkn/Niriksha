@@ -99,8 +99,13 @@ Other result folders: `results_xgb5000/` (XGBoost re-run, 5,000 rounds), `result
 Saved predictions (`*.npz`, about 5 GB) are not in the git repository; the trained masked-model weights
 (`results/fold*/m*_W30_s*.pt`, 720 KB) are. To regenerate the predictions, run `train/run_fold.sh` (hours); the demo and
 the analysis scripts above need them. The raw LEVIN data (`data_levin/`) is not included either: see the credit below.
-For the final presentation (written, not yet run): `demo/monitor_demo.py`, `analysis/make_figures.py`,
-`analysis/baseline_table.py` (env B).
+For the final presentation: `demo/monitor_demo.py`, `analysis/make_figures.py`, `analysis/baseline_table.py` (env B).
+
+### Dashboard (demo replay)
+`dashboard/index.html` replays saved test drives of unseen cars (43, 12, 4) with and without an injected sensor fault:
+expected range vs measured value, 45 s alert rule, short fact-checked alert in English, Hindi or Kannada, alert sound.
+It is a replay of saved test results, not a live car. Open the file in a browser; nothing to install.
+Its data (`dashboard/data/`) comes from `demo/monitor_demo.py --fold F --car C [--fault reading:kind:size] --export`.
 The scripts added on 1 Dec (posthoc_cnn_xgb, alert_rate_models, names_right_reading, air_separate_compare,
 stopgo_gate) print a check line that must reproduce an earlier result before their new numbers are used.
 

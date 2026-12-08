@@ -22,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--fold", type=int, required=True); ap.add_argument("--car", type=int, required=True)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--drive", type=int, default=0, help="0 = longest drive")
 ap.add_argument("--fault", default=None, help="reading:kind:size, e.g. tPos:bias:-1, maf:drift:2, eLoad:stuck:0")
+ap.add_argument("--export", action="store_true", help="also save the first --plot-seconds of the run for the dashboard (dashboard/data/)")
 ap.add_argument("--plot-seconds", type=int, default=900, help="the plot shows the first N seconds of the drive (default 15 min); all alerts are still printed")
 a = ap.parse_args()
 P_ON, FAULT_S, FAULT_AT = 45, 120, 120                     # Phase 1 rule; official fault length; fault start (s)
@@ -108,6 +109,27 @@ for at, t, ev in sorted(msgs, key=lambda m: m[0]):
 if fwin:
     named = [t for at, t, ev in msgs if fwin[0] <= at < fwin[1]]
     print(f"\nFault window {fwin[0]}-{fwin[1]} s: alerts on {', '.join(NAMES[t] for t in named) if named else 'nothing (fault not caught)'}")
+
+# ---- optional export for the dashboard (same numbers as the figure and printed alerts; nothing new is computed)
+if a.export:
+    import json
+    W = int(min(L, a.plot_seconds)); r2 = lambda v: [None if not np.isfinite(x) else round(float(x), 2) for x in v[:W]]
+    name = "normal" if not a.fault else a.fault.replace(":", "_")
+    out = dict(car=a.car, fold=a.fold, seed=a.seed, fault=a.fault, fault_window=None if fwin is None else [int(x) for x in fwin], seconds=W, total_seconds=int(L),
+               speed=r2(X[rows, T.SIG.index("speed")]), rpm=r2(X[rows, T.SIG.index("rpm")]),
+               readings={t: dict(name=NAMES[t], y=r2(res[t]["y"]), lo=r2(res[t]["lo"]), hi=r2(res[t]["hi"]),
+                                 mid=r2(res[t]["mid"]), alerts=[int(x) for x in res[t]["alerts"] if x < W]) for t in readings},
+               messages=[dict(at=int(at), reading=t, **{lang: A.make("alert", ev, lang) for lang in ("en", "hi", "kn")},
+                              check=all(not A.fact_check("alert", A.make("alert", ev, lang), ev, lang) for lang in ("en", "hi", "kn")))
+                         for at, t, ev in sorted(msgs, key=lambda m: m[0]) if at < W])
+    d = os.path.join(ROOT, "dashboard", "data"); os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f"car{a.car}_{name}.json")
+    json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    # all.js bundles every exported scenario, keyed by car and scenario, so the page also works when opened straight from disk
+    import glob
+    allsc = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(d, "car*.json")))}
+    open(os.path.join(d, "all.js"), "w", encoding="utf-8").write("window.NIRIKSHA = %s;\n" % json.dumps(allsc, ensure_ascii=False))
+    print(f"Dashboard data: {path} (all.js now holds {len(allsc)} scenarios: {', '.join(allsc)})")
 
 # ---- figure
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt

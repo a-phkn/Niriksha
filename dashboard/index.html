@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niriksha Monitor</title>
+<!-- Replay of saved test data exported by demo/monitor_demo.py --export. Nothing is computed here except display. -->
+<script src="data/all.js"></script>
+<style>
+  :root{
+    --bg:#ececec; --shell:#f6f6f6; --card:#ffffff; --line:#ececec; --ink:#151515; --muted:#7c7c7c;
+    --green:#8cc63f; --green-soft:#e3f2cf; --green-dark:#5e9a1e; --orange:#f4a259; --orange-soft:#fde6cf;
+    --yellow:#f3ea5f; --red:#e0483e; --red-soft:#fbe0de; --band:#d9edc0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.45 "Inter","Helvetica Neue",Arial,sans-serif;padding:20px}
+  .shell{max-width:1500px;margin:0 auto;background:var(--shell);border-radius:28px;display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 40px);overflow:hidden}
+  /* sidebar */
+  aside{background:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:6px}
+  .logo{font-weight:800;font-size:24px;letter-spacing:.5px;margin:0 8px 26px}
+  .logo span{color:var(--green-dark)}
+  .nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:16px}
+  .nav a.on{background:var(--shell);font-weight:600;box-shadow:inset 3px 0 0 var(--ink)}
+  .nav a:hover{background:var(--shell)}
+  .nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+  .note{margin-top:auto;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:13.5px;color:#444}
+  .note b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+  /* main */
+  main{padding:26px 28px;display:flex;flex-direction:column;gap:20px;min-width:0}
+  .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .top h1{font-size:22px;font-weight:700;margin-right:auto}
+  .top h1 small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+  .ctl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  select.ctl{padding-right:30px}
+  .ctl.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;min-width:96px}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{border:0;background:none;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--green-soft);color:var(--ink);font-weight:600}
+  .card{background:var(--card);border-radius:20px;padding:22px 24px;min-width:0}
+  .card h2{font-size:18px;font-weight:600}
+  .card .sub{font-size:13px;color:var(--muted)}
+  .grid1{display:grid;grid-template-columns:1fr 250px 320px;gap:20px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+  /* chart card */
+  .chead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .big{font-size:40px;font-weight:700;line-height:1.1}
+  .big small{font-size:18px;font-weight:500;color:var(--muted)}
+  .legend{display:flex;gap:16px;font-size:13px;color:#444;margin-left:auto;flex-wrap:wrap;align-items:center}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  canvas{width:100%;height:300px;display:block;margin-top:12px}
+  /* stats column */
+  .stats{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .stat .lab{font-size:14px;color:#444}
+  .stat .val{font-size:32px;font-weight:700;line-height:1.2}
+  .stat .val small{font-size:16px;color:var(--muted);font-weight:500}
+  .stat .hint{font-size:13px;color:var(--green-dark)}
+  .track{height:8px;background:var(--shell);border-radius:6px;overflow:hidden;margin-top:6px}
+  .track div{height:100%;background:var(--green);border-radius:6px}
+  /* alert card (right column) */
+  .alertbox{border-radius:16px;padding:18px;margin-top:14px;min-height:170px;background:var(--green-soft);transition:background .3s}
+  .alertbox.alarm{background:var(--red-soft)}
+  .alertbox.watch{background:var(--orange-soft)}
+  .alertbox .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#fff;margin-bottom:10px}
+  .alertbox.alarm .tag{color:var(--red)}
+  .alertbox .msg{font-size:16px;line-height:1.5}
+  .alertbox .chk{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .langs{display:flex;gap:8px;margin-top:14px}
+  /* reading cards */
+  .rc .row{display:flex;justify-content:space-between;align-items:center}
+  .pill{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px}
+  .pill.ok{background:var(--green-soft);color:var(--green-dark)}
+  .pill.out{background:var(--orange-soft);color:#b5621a}
+  .pill.alarm{background:var(--red-soft);color:var(--red)}
+  .rc .now{font-size:34px;font-weight:700;margin:14px 0 2px}
+  .rc .now small{font-size:16px;color:var(--muted);font-weight:500}
+  .rc .exp{font-size:14px;color:#444}
+  .rangebar{position:relative;height:16px;border-radius:8px;background:var(--shell);margin:16px 0 6px}
+  .rangebar .band{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--green) 0 6px,#9fd257 6px 12px);border-radius:8px}
+  .rangebar .dot{position:absolute;top:-5px;width:4px;height:26px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+  .rc .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  /* gauge */
+  .gauge{display:flex;flex-direction:column;align-items:center}
+  .gauge svg{width:100%;max-width:260px}
+  .gauge .pct{font-size:30px;font-weight:700;margin-top:-58px}
+  .gauge .cap{font-size:13px;color:var(--muted);text-align:center}
+  /* history list */
+  .hist{list-style:none;margin-top:12px;max-height:250px;overflow:auto}
+  .hist li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hist .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+  .hist .t{font-size:14.5px;font-weight:600}
+  .hist .d{font-size:12.5px;color:var(--muted)}
+  .hist .r{margin-left:auto;text-align:right;font-size:13px}
+  .empty{color:var(--muted);font-size:14px;padding:18px 0}
+  /* scenario facts */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .fact{background:var(--shell);border-radius:14px;padding:12px 14px}
+  .fact .lab{font-size:12.5px;color:var(--muted)}
+  .fact .v{font-size:18px;font-weight:700}
+  .missing{background:var(--orange-soft);border-radius:14px;padding:14px 16px;font-size:14px}
+  @media (max-width:1250px){.grid1{grid-template-columns:1fr 1fr}.grid1 .chartcard{grid-column:1/-1}.grid3{grid-template-columns:1fr 1fr}.grid3 .histcard{grid-column:1/-1}}
+  @media (max-width:820px){body{padding:0}.shell{grid-template-columns:1fr;border-radius:0}aside{display:none}.grid1,.grid2,.grid3{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="logo">NIRIKSH<span>A</span></div>
+    <nav class="nav">
+      <a class="on" href="#top"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a>
+      <a href="#readings"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg>Readings</a>
+      <a href="#alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Alerts</a>
+      <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</a>
+    </nav>
+    <div class="note" id="about"><b>Replay, not a live car</b>This page replays a real drive by a test car the model never saw in training. The numbers come from saved test results; the model's guesses match them to 0.00004.</div>
+  </aside>
+
+  <main id="top">
+    <div class="top">
+      <h1>Vehicle health monitor<small id="subtitle">Loading…</small></h1>
+      <select class="ctl" id="scenario" aria-label="Scenario"></select>
+      <div class="seg" id="speeds" aria-label="Replay speed"><button data-s="1">1×</button><button data-s="10" class="on">10×</button><button data-s="60">60×</button></div>
+      <button class="ctl" id="restart" title="Back to the start">↺ Restart</button>
+      <button class="ctl" id="mute" title="Alert sound">🔔 Sound on</button>
+      <button class="ctl primary" id="play">▶ Play</button>
+    </div>
+
+    <div id="nodata" class="missing" hidden></div>
+
+    <div class="grid1">
+      <section class="card chartcard" id="readings">
+        <div class="chead">
+          <div><div class="big" id="bigval">–</div><div class="sub" id="bigsub">Engine load, last 5 minutes</div></div>
+          <div class="seg" id="tabs" style="margin-left:auto"></div>
+        </div>
+        <div class="legend" style="margin-top:10px">
+          <span><i style="background:var(--band)"></i>Expected range</span>
+          <span><i style="background:var(--ink);height:3px"></i>Measured</span>
+          <span><i style="background:var(--green-dark);height:3px"></i>Model's best guess</span>
+          <span><i style="background:var(--orange-soft)"></i>Injected fault</span>
+          <span><i style="background:var(--red);width:3px"></i>Alert</span>
+        </div>
+        <canvas id="chart"></canvas>
+      </section>
+
+      <section class="card stats">
+        <div class="stat"><div class="lab">Time into the drive</div><div class="val" id="clock">0:00</div>
+          <div class="track"><div id="prog" style="width:0"></div></div></div>
+        <div class="stat"><div class="lab">Vehicle speed</div><div class="val" id="spd">–<small> km/h</small></div></div>
+        <div class="stat"><div class="lab">Engine speed</div><div class="val" id="rpm">–<small> RPM</small></div></div>
+        <div class="stat"><div class="lab">Alerts so far</div><div class="val" id="nalerts">0</div><div class="hint" id="alerthint">A reading must stay outside its range for 45 s</div></div>
+      </section>
+
+      <section class="card" id="alerts">
+        <h2>Driver message</h2><div class="sub">Short form of the fixed template; every number is fact-checked</div>
+        <div class="alertbox" id="alertbox"><span class="tag" id="tag">All normal</span><div class="msg" id="msg">All monitored readings are inside their expected ranges.</div><div class="chk" id="chk"></div></div>
+        <div class="seg langs" id="langs"><button data-l="en" class="on">English</button><button data-l="hi">हिन्दी</button><button data-l="kn">ಕನ್ನಡ</button></div>
+      </section>
+    </div>
+
+    <div class="grid2" id="rcards"></div>
+
+    <div class="grid3">
+      <section class="card">
+        <h2>About this scenario</h2><div class="sub" id="scdesc"></div>
+        <div class="facts" id="facts"></div>
+      </section>
+      <section class="card gauge">
+        <div style="align-self:flex-start"><h2>Time in range</h2><div class="sub">Seconds with every reading inside its expected range</div></div>
+        <svg viewBox="0 0 200 120"><path d="M20 105 A80 80 0 0 1 180 105" stroke="#efefef" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path id="garc" d="M20 105 A80 80 0 0 1 180 105" stroke="url(#gg)" stroke-width="22" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <defs><linearGradient id="gg"><stop offset="0" stop-color="#f3ea5f"/><stop offset="1" stop-color="#8cc63f"/></linearGradient></defs></svg>
+        <div class="pct" id="gpct">–</div>
+        <div class="cap">of the drive so far</div>
+      </section>
+      <section class="card histcard">
+        <h2>Alert history</h2><div class="sub">Newest first</div>
+        <ul class="hist" id="hist"></ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const D = window.NIRIKSHA || {};
+const UNIT = {eLoad: "%", tPos: "%", maf: "g/s"};
+const SHORT = {eLoad: "Engine load", tPos: "Throttle", maf: "Airflow"};
+const COLOR = {eLoad: ["#e3f2cf", "#5e9a1e"], tPos: ["#fde6cf", "#b5621a"], maf: ["#fbf7c9", "#8d8414"]};
+const WIN = 300;                       // chart shows the last 5 minutes
+const $ = id => document.getElementById(id);
+let sc = null, key = null, t = 0, playing = false, speed = 10, lang = "en", sound = true, tab = null, last = performance.now(), acc = 0, heard = new Set();
+
+// ---------- scenario list
+// Fault sizes are set in SD (spread of the reading on the fold's training cars). To show them in the reading's own units,
+// these are the SDs printed by analysis/fault_original_plan.py (reports/phase2_faults_original_plan.txt) and demo/monitor_demo.py.
+const SDS = {eLoad: [26.59, 25.89, 25.88, 26.32], tPos: [15.34, 13.93, 6.36, 7.91], maf: [7.28, 7.14, 7.04, 7.72]};
+const UNITW = {eLoad: "points", tPos: "points", maf: "g/s"};
+function amount(x) { const [r, , size] = x.fault.split(":"), a = Math.abs(+size) * SDS[r][x.fold]; return `${a >= 10 ? Math.round(a) : a.toFixed(1)} ${UNITW[r]}`; }
+function label(x) {                       // e.g. "Throttle reads 15 points too low" from "tPos:bias:-1" on fold 0
+  if (!x.fault) return "Normal drive (no fault)";
+  const [r, kind, size] = x.fault.split(":"), up = +size > 0;
+  if (kind === "stuck") return `${SHORT[r]} sensor stuck`;
+  if (kind === "drift") return `${SHORT[r]} slowly drifts ${up ? "up" : "down"} by ${amount(x)}`;
+  return `${SHORT[r]} reads ${amount(x)} too ${up ? "high" : "low"}`;
+}
+const keys = Object.keys(D).sort((a, b) => D[a].car - D[b].car || !!D[a].fault - !!D[b].fault || a.localeCompare(b));
+if (!keys.length) {
+  $("nodata").hidden = false;
+  $("nodata").innerHTML = "<b>No replay data yet.</b> Run demo/monitor_demo.py with --export (it writes data/all.js), then reload this page.";
+  $("subtitle").textContent = "Waiting for data";
+}
+[...new Set(keys.map(k => D[k].car))].forEach(c => { const g = document.createElement("optgroup"); g.label = `Car ${c}`;
+  keys.filter(k => D[k].car === c).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = `Car ${c} · ${label(D[k])}`; g.append(o); });
+  $("scenario").append(g); });
+
+function load(k) {
+  key = k; sc = D[k]; t = 0; heard = new Set(); playing = false; $("play").textContent = "▶ Play";
+  const rs = Object.keys(sc.readings);
+  tab = rs.includes(tab) ? tab : rs[0];
+  $("subtitle").textContent = `Replay of saved test data · car ${sc.car}, unseen in training · first ${Math.round(sc.seconds / 60)} min of a ${Math.round(sc.total_seconds / 60)}-min drive`;
+  $("tabs").innerHTML = rs.map(r => `<button data-r="${r}" class="${r === tab ? "on" : ""}">${SHORT[r]}</button>`).join("");
+  $("rcards").innerHTML = rs.map(r => `<section class="card rc" id="rc_${r}">
+      <div class="row"><h2>${sc.readings[r].name.replace(/ \(.*\)/, "")}</h2><span class="pill ok" id="pill_${r}">Normal</span></div>
+      <div class="now" id="now_${r}">–</div><div class="exp" id="exp_${r}"></div>
+      <div class="rangebar"><div class="band" id="band_${r}"></div><div class="dot" id="dot_${r}"></div></div>
+      <div class="scale"><span id="smin_${r}"></span><span id="smax_${r}"></span></div></section>`).join("");
+  const fw = sc.fault_window;
+  $("scdesc").textContent = describe(sc);
+  const caught = fw ? sc.messages.filter(m => m.at >= fw[0] && m.at < fw[1]) : [];
+  $("facts").innerHTML = [
+    ["Car", `${sc.car} (test fold ${sc.fold})`],
+    ["Readings checked", rs.map(r => SHORT[r]).join(", ")],
+    ["Alerts in this replay", sc.messages.length],
+    [fw ? "Faulty reading caught?" : "False alarms", fw ? ((c => c ? `Yes, at ${fmtT(c.at)}` : "No")(caught.find(m => m.reading === sc.fault.split(":")[0]))) : sc.messages.length]
+  ].map(([a, b]) => `<div class="fact"><div class="lab">${a}</div><div class="v">${b}</div></div>`).join("");
+  render();
+}
+
+// ---------- scenario description, computed from the exported numbers
+function longestOut(x, r, a, b) { let run = 0, best = 0; for (let j = a; j < b; j++) { const R = x.readings[r], y = R.y[j]; run = (y != null && (y < R.lo[j] || y > R.hi[j])) ? run + 1 : 0; best = Math.max(best, run); } return best; }
+function describe(x) {
+  if (!x.fault) return `A normal drive with no injected fault, so any alert here would be a false alarm. Alerts in this replay: ${x.messages.length}.`;
+  const [r] = x.fault.split(":"), [f0, f1] = x.fault_window, inWin = x.messages.filter(m => m.at >= f0 && m.at < f1);
+  const unitNote = UNITW[r] === "points" ? " (points on its 0–100% scale)" : "";
+  let t = `From ${fmtT(f0)} to ${fmtT(f1)} the ${SHORT[r].toLowerCase()} sensor ${label(x).replace(SHORT[r] + " ", "")}${unitNote}, as a faulty sensor would. `;
+  const own = inWin.find(m => m.reading === r), others = inWin.filter(m => m.reading !== r);
+  if (own) t += `${SHORT[r]} alerts at ${fmtT(own.at)}, ${own.at - f0} s after the fault starts.`;
+  else t += `${SHORT[r]} is outside its range at most ${longestOut(x, r, f0, f1)} s in a row during the fault, so no alert fires (45 s needed).`;
+  // engine load and airflow are hidden together when either is checked, so their guesses never use each other (train/train.py HIDE)
+  const uses = o => !([o, r].includes("eLoad") && [o, r].includes("maf"));
+  for (const m of others) t += uses(m.reading)
+    ? ` ${SHORT[m.reading]} also alerts at ${fmtT(m.at)}, because the model's guess for it uses the damaged ${SHORT[r].toLowerCase()} reading.`
+    : ` ${SHORT[m.reading]} also alerts at ${fmtT(m.at)}; its guess does not use the ${SHORT[r].toLowerCase()} reading, so this is not caused by the fault.`;
+  return t;
+}
+
+// ---------- helpers
+// Short form of a template message: its first 3 sentences (what is out, measured value, expected range).
+// The full message passed the fact-check, so these sentences carry the same checked numbers.
+const short = m => m.split(/(?<=[.।])\s+/).slice(0, 3).join(" ");
+const fmtT = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const f1 = x => x == null ? "–" : (Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(1));
+const out = (r, i) => { const R = sc.readings[r], y = R.y[i]; return y != null && (y < R.lo[i] || y > R.hi[i]); };
+// An alert episode lasts while the reading stays outside without a break, as in demo/monitor_demo.py
+// (the episode ends when the reading comes back inside; the 45 s off-delay only blocks a new alert for 45 s after that).
+function state(r, i) {
+  const R = sc.readings[r], a = R.alerts.filter(x => x <= i).pop();
+  if (a != null) { let back = false; for (let j = a; j <= i; j++) if (!out(r, j)) { back = true; break; } if (!back) return "alarm"; }
+  return out(r, i) ? "out" : "ok";
+}
+function beep() {
+  if (!sound) return;
+  try {
+    const C = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)());
+    [0, 0.22].forEach((d, n) => { const o = C.createOscillator(), g = C.createGain(); o.frequency.value = n ? 660 : 880;
+      g.gain.setValueAtTime(0.0001, C.currentTime + d); g.gain.exponentialRampToValueAtTime(0.25, C.currentTime + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, C.currentTime + d + 0.18); o.connect(g).connect(C.destination); o.start(C.currentTime + d); o.stop(C.currentTime + d + 0.2); });
+  } catch (e) {}
+}
+
+// ---------- drawing
+function drawChart(i) {
+  const cv = $("chart"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
+  const R = sc.readings[tab], a = Math.max(0, i - WIN + 1), b = Math.max(i, Math.min(WIN - 1, sc.seconds - 1));
+  let lo = Infinity, hi = -Infinity;
+  for (let j = a; j <= b; j++) for (const v of [R.lo[j], R.hi[j], R.y[j]]) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const pad = (hi - lo) * 0.08 || 1; lo = lo >= 0 ? Math.max(0, lo - pad) : lo - pad; hi += pad;   // no negative axis for readings that can't be negative
+  const L = 44, T = 8, PW = W - L - 8, PH = H - T - 26;
+  const X = j => L + (j - a) / (b - a || 1) * PW, Y = v => T + (hi - v) / (hi - lo) * PH;
+  c.font = "12px Inter, Arial"; c.fillStyle = "#7c7c7c"; c.strokeStyle = "#efefef"; c.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(W - 8, y); c.stroke(); c.fillText(f1(v), 4, y + 4); }
+  for (let s = Math.ceil(a / 60) * 60; s <= b; s += 60) c.fillText(fmtT(s), X(s) - 12, H - 6);
+  if (sc.fault_window) { const [f0, f1_] = sc.fault_window; if (f1_ > a && f0 <= i) { c.fillStyle = "#fde6cf"; c.fillRect(X(Math.max(f0, a)), T, X(Math.min(f1_, i)) - X(Math.max(f0, a)), PH); } }
+  c.fillStyle = "#d9edc0"; c.beginPath();
+  for (let j = a; j <= i; j++) c.lineTo(X(j), Y(R.hi[j])); for (let j = i; j >= a; j--) c.lineTo(X(j), Y(R.lo[j])); c.closePath(); c.fill();
+  const line = (arr, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); let up = false; for (let j = a; j <= i; j++) { const v = arr[j]; if (v == null) { up = false; continue; } up ? c.lineTo(X(j), Y(v)) : c.moveTo(X(j), Y(v)); up = true; } c.stroke(); };
+  line(R.mid, "#5e9a1e", 1.4); line(R.y, "#151515", 1.8);
+  c.strokeStyle = "#e0483e"; c.lineWidth = 2.5; R.alerts.filter(x => x >= a && x <= i).forEach(x => { c.beginPath(); c.moveTo(X(x), T); c.lineTo(X(x), T + PH); c.stroke(); });
+}
+
+function render() {
+  if (!sc) return;
+  const i = Math.min(Math.floor(t), sc.seconds - 1), rs = Object.keys(sc.readings);
+  $("clock").textContent = fmtT(i); $("prog").style.width = (100 * i / (sc.seconds - 1)) + "%";
+  $("spd").innerHTML = `${f1(sc.speed[i])}<small> km/h</small>`; $("rpm").innerHTML = `${sc.rpm[i] == null ? "–" : Math.round(sc.rpm[i])}<small> RPM</small>`;
+  const R = sc.readings[tab];
+  $("bigval").innerHTML = `${f1(R.y[i])}<small> ${UNIT[tab]}</small>`;
+  $("bigsub").textContent = `${R.name.replace(/ \(.*\)/, "")} now · expected ${f1(R.lo[i])} to ${f1(R.hi[i])} ${UNIT[tab]}`;
+  drawChart(i);
+  for (const r of rs) {
+    const Q = sc.readings[r], st = state(r, i), y = Q.y[i];
+    const p = $("pill_" + r); p.className = "pill " + st; p.textContent = {ok: "Normal", out: "Outside range", alarm: "Alert"}[st];
+    $("now_" + r).innerHTML = `${f1(y)}<small> ${UNIT[r]}</small>`;
+    $("exp_" + r).textContent = `Expected ${f1(Q.lo[i])} to ${f1(Q.hi[i])} ${UNIT[r]}`;
+    const vals = [Q.lo[i], Q.hi[i], y].filter(v => v != null), mn = Math.min(...vals), mx = Math.max(...vals), sp = (mx - mn) * 0.25 || 1, s0 = mn >= 0 ? Math.max(0, mn - sp) : mn - sp, s1 = mx + sp;
+    const pc = v => Math.min(100, Math.max(0, 100 * (v - s0) / (s1 - s0))) + "%";
+    $("band_" + r).style.left = pc(Q.lo[i]); $("band_" + r).style.width = `calc(${pc(Q.hi[i])} - ${pc(Q.lo[i])})`;
+    $("dot_" + r).style.left = y == null ? "-10px" : pc(y); $("dot_" + r).style.background = st === "ok" ? "#151515" : "#e0483e";
+    $("smin_" + r).textContent = f1(s0); $("smax_" + r).textContent = f1(s1);
+  }
+  // alerts
+  const past = sc.messages.filter(m => m.at <= i);
+  past.forEach(m => { const id = m.at + m.reading; if (!heard.has(id)) { heard.add(id); if (playing && i - m.at < 5) beep(); } });
+  $("nalerts").textContent = past.length;
+  const lives = past.filter(m => state(m.reading, i) === "alarm"), live = lives[0];
+  $("alertbox").className = "alertbox" + (live ? " alarm" : rs.some(r => out(r, i)) ? " watch" : "");
+  if (live) { $("tag").textContent = lives.length > 1 ? `${lives.length} alerts · first: ${SHORT[live.reading]} at ${fmtT(live.at)}` : `Alert · ${SHORT[live.reading]} · ${fmtT(live.at)}`;
+    $("msg").innerHTML = lives.map(m => `<p style="margin-bottom:8px">${short(m[lang])}</p>`).join(""); $("chk").textContent = lives.every(m => m.check) ? "✓ Fact-check passed in all three languages" : "✗ Fact-check failed"; }
+  else if (rs.some(r => out(r, i))) { const os = rs.filter(r => out(r, i)).map(r => SHORT[r]), o = os.join(" and ").replace(/ and (\w)/, (x, c) => " and " + c.toLowerCase());
+    $("tag").textContent = "Watching"; $("msg").textContent = `${o} ${os.length > 1 ? "are" : "is"} outside the expected range. An alert is sent only if a reading stays outside for 45 seconds in a row.`; $("chk").textContent = ""; }
+  else { $("tag").textContent = "All normal"; $("msg").textContent = "All monitored readings are inside their expected ranges. An alert message will appear here in the chosen language."; $("chk").textContent = ""; }
+  $("hist").innerHTML = past.length ? past.slice().reverse().map(m => `<li><div class="ic" style="background:${COLOR[m.reading][0]};color:${COLOR[m.reading][1]}">${SHORT[m.reading][0]}</div>
+      <div><div class="t">${SHORT[m.reading]} outside its range</div><div class="d">at ${fmtT(m.at)} into the drive</div></div>
+      <div class="r">${state(m.reading, i) === "alarm" ? '<span style="color:#e0483e">Active</span>' : '<span style="color:#5e9a1e">Recovered</span>'}</div></li>`).join("")
+    : `<li class="empty">No alerts yet.</li>`;
+  // gauge: share of seconds so far with every reading inside its range
+  let good = 0; for (let j = 0; j <= i; j++) if (rs.every(r => !out(r, j))) good++;
+  const g = 100 * good / (i + 1); $("garc").setAttribute("stroke-dasharray", `${g} 100`); $("gpct").textContent = Math.round(g) + "%";
+}
+
+// ---------- loop and controls
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (playing && sc) { t += dt * speed; if (t >= sc.seconds - 1) { t = sc.seconds - 1; playing = false; $("play").textContent = "▶ Play"; } acc += dt; if (acc > 0.05) { acc = 0; render(); } }
+  requestAnimationFrame(tick);
+}
+$("play").onclick = () => { if (!sc) return; if (t >= sc.seconds - 1) { t = 0; heard = new Set(); } playing = !playing; $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; render(); };
+$("restart").onclick = () => { t = 0; heard = new Set(); render(); };
+$("mute").onclick = () => { sound = !sound; $("mute").textContent = sound ? "🔔 Sound on" : "🔕 Sound off"; };
+$("scenario").onchange = e => load(e.target.value);
+$("speeds").onclick = e => { const s = e.target.dataset.s; if (!s) return; speed = +s; [...$("speeds").children].forEach(b => b.classList.toggle("on", b === e.target)); };
+$("langs").onclick = e => { const l = e.target.dataset.l; if (!l) return; lang = l; [...$("langs").children].forEach(b => b.classList.toggle("on", b === e.target)); render(); };
+$("tabs").onclick = e => { const r = e.target.dataset.r; if (!r) return; tab = r; [...$("tabs").children].forEach(b => b.classList.toggle("on", b === e.target)); render(); };
+window.onresize = render;
+if (keys.length) load(keys[0]);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
