@@ -2,6 +2,8 @@
 
 **Uncertainty-Aware Deep Learning for Vehicle Health Monitoring in Indian Driving Conditions** (based on the MoodDrive proposal)
 
+**Live demo dashboard:** [a-phkn.github.io/Niriksha/dashboard](https://a-phkn.github.io/Niriksha/dashboard/) (replay of saved test drives, not a live car)
+
 Niriksha (Sanskrit *nirīkṣaṇa*, "observation, inspection") is a deep-learning monitor for car engine readings read through the OBD port.
 A masked temporal model (temporal CNN, with a GRU comparison) predicts a hidden reading (engine load, throttle or airflow) from the other
 readings and recent driving history, gives a calibrated range, and raises an alert in Kannada, Hindi or English when the real reading stays
